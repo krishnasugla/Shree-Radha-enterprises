@@ -3115,30 +3115,42 @@ function renderAgent(){
         else if(v.status === 'Collected- Bank') g.bank += toNum(v.amount);
       });
     });
+    bills.forEach(b => {
+      if((b.deliveryStatus||'').toLowerCase() !== 'signed') return;
+      const who = optionList.find(n => sameName(n, b.assignedTo));
+      if(who) ensure(who);
+    });
     return groups;
   }
 
   function renderCollections(name){
-    const vs = visitsOn(name, selDate);
-    if(!vs.length) return `<div class="footnote" style="margin-top:10px;">No collections on signed bills logged for ${escapeHtml(name)} on this date.</div>`;
-    const un = vs.filter(([b, v]) => !v.verified).length;
-    const body = vs.map(([b, v]) => `<tr>
-        <td>${escapeHtml(b.billNo)}</td><td>${escapeHtml(b.retailer)}</td>
-        <td class="num mono">${fmtMoney(b.totalAmount)}</td>
+    // every signed bill assigned to this person, whatever the date, plus any bill they logged a collection on for this date
+    const rowsData = bills.filter(b => (b.deliveryStatus||'').toLowerCase() === 'signed')
+      .map(b => ({ b, vs: (b.visits||[]).filter(v => v.date === selDate && sameName(v.assignedTo, name)) }))
+      .filter(x => sameName(x.b.assignedTo, name) || x.vs.length)
+      .sort((x, y) => ((balanceOutstanding(y.b) > 0) - (balanceOutstanding(x.b) > 0)) || cmpVoucherDesc(x.b, y.b));
+    if(!rowsData.length) return `<div class="footnote" style="margin-top:10px;">No signed bills are assigned to ${escapeHtml(name)}. Assign them in the Signed Bills tab.</div>`;
+    const todo = rowsData.flatMap(x => x.vs).filter(v => !v.verified).length;
+    const body = rowsData.map(({ b, vs }) => {
+      const bal = balanceOutstanding(b);
+      const next = b.nextVisitPlanned ? `<span class="badge ${b.nextVisitPlanned === selDate ? 'pending' : ''}">${escapeHtml(sxDate(b.nextVisitPlanned))}</span>` : '<span class="footnote">—</span>';
+      const head = `<td>${escapeHtml(b.billNo)}</td><td>${escapeHtml(b.retailer)}</td><td class="num mono">${fmtMoney(b.totalAmount)}</td>
+        <td class="num mono" style="color:${bal>0?'var(--brick)':'var(--green)'};">${fmtMoney(Math.max(0, bal))}</td><td>${next}</td>`;
+      if(!vs.length) return `<tr>${head}<td colspan="3" class="footnote">No collection logged on this date</td><td></td></tr>`;
+      return vs.map(v => `<tr>${head}
         <td>${v.status ? `<span class="badge ${/^collected/i.test(v.status) ? 'settled' : 'pending'}">${escapeHtml(v.status)}</span>` : '<span class="footnote">no result</span>'}</td>
         <td class="num mono">${toNum(v.amount) ? fmtMoney(v.amount) : '—'}</td>
-        <td class="num mono">${fmtMoney(balanceOutstanding(b))}</td>
         <td>${escapeHtml(v.notes||'')}</td>
         <td style="white-space:nowrap;">${v.verified
           ? `<span class="badge settled">Verified ✓</span> <button class="btn ghost sm" data-unverify-visit="${v.id}">Undo</button>`
-          : `<button class="btn primary sm" data-verify-visit="${v.id}">Verify</button>`}</td>
-      </tr>`).join('');
+          : `<button class="btn primary sm" data-verify-visit="${v.id}">Verify</button>`}</td></tr>`).join('');
+    }).join('');
     return `<div class="flex-between" style="margin:16px 0 8px;">
-        <strong>Collections on signed bills — ${escapeHtml(selDate)}</strong>
-        ${un ? `<button class="btn primary sm" data-verify-visits="${escapeHtml(name)}">Verify all collections (${un})</button>` : '<span class="badge settled">All verified ✓</span>'}
+        <strong>Signed bills assigned to ${escapeHtml(name)} <span class="footnote">· all dates · collections shown for ${escapeHtml(selDate)}</span></strong>
+        ${todo ? `<button class="btn primary sm" data-verify-visits="${escapeHtml(name)}">Verify all collections (${todo})</button>` : ''}
       </div>
       <div style="overflow-x:auto;"><table>
-        <thead><tr><th>Bill No</th><th>Retailer</th><th class="num">Bill</th><th>Result</th><th class="num">Collected</th><th class="num">Balance now</th><th>Notes</th><th>Office check</th></tr></thead>
+        <thead><tr><th>Bill No</th><th>Retailer</th><th class="num">Bill</th><th class="num">Balance now</th><th>Next visit</th><th>Result on ${escapeHtml(selDate)}</th><th class="num">Collected</th><th>Notes</th><th>Office check</th></tr></thead>
         <tbody>${body}</tbody></table></div>`;
   }
 

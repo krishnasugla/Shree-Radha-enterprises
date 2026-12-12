@@ -364,6 +364,91 @@
   .sx-hist .note{color:var(--ink-soft); margin-top:2px;}
   .sx-hist button{border:0; background:none; color:var(--teal); font-weight:600; cursor:pointer; padding:6px 0; font-size:13px;}
   @media (max-width:520px){ .sx-grid{grid-template-columns:1fr;} .sx-bal{font-size:19px;} }
+  /* ===== staff screens: phone-first ===== */
+  .dx-stats{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:0 0 12px;}
+  .dx-stat{background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:10px 12px; box-shadow:var(--shadow);}
+  .dx-stat small{display:block; font-size:10.5px; letter-spacing:.05em; text-transform:uppercase; color:var(--ink-soft);}
+  .dx-stat b{font-family:'IBM Plex Mono',monospace; font-size:19px;}
+  .dx-stat.ok b{color:var(--green);} .dx-stat.due b{color:var(--brick);}
+  .dx-tools input[type=search]{width:100%; min-height:46px; font-size:16px; margin-bottom:10px;}
+  .dx-chips{display:flex; gap:8px; overflow-x:auto; padding-bottom:6px; margin-bottom:10px;}
+  .dx-chip{flex:0 0 auto; min-height:42px; padding:0 14px; border-radius:999px; border:1px solid var(--line); background:#fff; font-size:14px; font-weight:500; cursor:pointer; color:var(--ink);}
+  .dx-chip b{margin-left:6px; font-family:'IBM Plex Mono',monospace; color:var(--ink-soft);}
+  .dx-chip.on{background:var(--teal); border-color:var(--teal); color:#fff;} .dx-chip.on b{color:#e4efec;}
+  details.dx-more{margin-bottom:12px;} details.dx-more > summary{cursor:pointer; font-weight:600; color:var(--teal); padding:8px 0; min-height:40px;}
+  .dx-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(340px,1fr)); gap:14px; align-items:start;}
+  .dx-card{background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:14px 16px; box-shadow:var(--shadow);}
+  .dx-card.dx-dirty{border-color:var(--amber); background:#fffdf7;}
+  .dx-card.dx-done{border-left:5px solid var(--green);}
+  .dx-card.dx-lock{background:#f3f2ee;}
+  .dx-head{display:flex; justify-content:space-between; gap:12px; align-items:flex-start;}
+  .dx-bill{display:block; font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:14px;}
+  .dx-co{display:block; font-size:12px; color:var(--ink-soft); margin-top:2px;}
+  .dx-total{text-align:right; font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:20px; line-height:1.1;}
+  .dx-total small{display:block; font-family:inherit; font-size:10.5px; font-weight:500; letter-spacing:.05em; text-transform:uppercase; color:var(--ink-soft); margin-bottom:2px;}
+  .dx-retailer{font-size:17px; font-weight:600; margin:10px 0 2px;}
+  .dx-meta{font-size:12.5px; color:var(--ink-soft);}
+  .dx-q{font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-soft); margin:14px 0 6px;}
+  .dx-sts{display:grid; grid-template-columns:repeat(3,1fr); gap:8px;}
+  .dx-st{min-height:48px; border-radius:8px; border:1.5px solid var(--line); background:#fff; font-size:14px; font-weight:600; cursor:pointer; color:var(--ink); padding:4px 6px;}
+  .dx-st.on.paid{background:var(--green); border-color:var(--green); color:#fff;}
+  .dx-st.on.signed{background:var(--teal); border-color:var(--teal); color:#fff;}
+  .dx-st.on.part{background:var(--amber); border-color:var(--amber); color:#fff;}
+  .dx-st.on.bad{background:var(--brick); border-color:var(--brick); color:#fff;}
+  .dx-st:disabled{opacity:.55; cursor:not-allowed;}
+  .dx-fields{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:6px;}
+  .dx-fields .full{grid-column:1 / -1;}
+  .dx-fields label{display:block; font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-soft); margin-bottom:4px;}
+  .dx-card input[type=text], .dx-card input[type=number], .dx-card input[type=date]{font-size:16px; min-height:46px; width:100%;}
+  .dx-amt{display:flex; gap:8px;} .dx-amt input{flex:1; min-width:0;}
+  .dx-full{flex:0 0 auto; min-height:46px; padding:0 12px; border-radius:8px; border:1.5px solid var(--teal); background:var(--teal-tint); color:var(--teal-dark); font-weight:600; font-size:13px; cursor:pointer;}
+  .dx-warn{color:var(--brick); font-size:12.5px; margin-top:6px;} .dx-warn:empty{display:none;}
+  .dx-foot{display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:12px; font-size:13px;}
+  .dx-foot .dx-bal b{font-family:'IBM Plex Mono',monospace;}
+  .dx-foot .btn{min-height:44px; min-width:96px;}
+  .dx-ver{font-size:12px; color:var(--ink-soft);}
+  /* signed-bill quick buttons */
+  .sx-res{display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px;}
+  .sx-resbtn{min-height:48px; border-radius:8px; border:1.5px solid var(--line); background:#fff; font-size:13.5px; font-weight:600; cursor:pointer; padding:4px 6px;}
+  .sx-resbtn.on.ok{background:var(--green); border-color:var(--green); color:#fff;} .sx-resbtn.on.bad{background:var(--brick); border-color:var(--brick); color:#fff;}
+  .sx-amtrow{display:flex; gap:8px;} .sx-amtrow input{flex:1; min-width:0;}
+  .sx-quick{display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;}
+  .sx-quick button{min-height:40px; padding:0 12px; border-radius:999px; border:1px solid var(--line); background:#fff; font-size:13px; font-weight:500; cursor:pointer;}
+  .sx-fullbtn{flex:0 0 auto; border:1.5px solid var(--teal); background:var(--teal-tint); color:var(--teal-dark); font-weight:600; font-size:13px; border-radius:8px; min-height:46px; cursor:pointer;}
+  /* login */
+  .auth-field input{font-size:16px; min-height:46px;}
+  .pw-wrap{position:relative;} .pw-wrap input{padding-right:70px;}
+  .pw-toggle{position:absolute; right:6px; top:50%; transform:translateY(-50%); background:none; border:0; color:#c8cfd3; font-size:13px; font-weight:600; min-height:40px; padding:0 10px; cursor:pointer;}
+  .auth-submit{min-height:48px; font-size:16px;}
+  /* sticky save bar (staff only) */
+  .staff-bar{display:none;}
+  body.is-staff.has-dirty .staff-bar{display:flex; position:fixed; left:0; right:0; bottom:0; z-index:60; gap:10px; padding:10px 14px calc(10px + env(safe-area-inset-bottom)); background:#fff; border-top:1px solid var(--line); box-shadow:0 -4px 16px rgba(24,34,48,.12);}
+  .staff-bar .btn{min-height:50px; font-size:16px;} .staff-bar .save-all-btn{flex:1;}
+  body.is-staff.has-dirty main{padding-bottom:110px;}
+  body.is-staff .toast{bottom:84px;}
+  body.is-staff #tab-delivery > .helptext, body.is-staff #tab-delivery > p.footnote, body.is-staff #tab-signed > p.footnote{display:none;}
+  @media (max-width:700px){
+    header.app{padding:10px 12px 0;}
+    .app-top{padding-bottom:8px; gap:8px; align-items:center;}
+    .brand h1{font-size:15px;} .brand .sub{display:none;}
+    body.is-staff nav.tabs button{flex:1; padding:12px 8px; font-size:14px; text-align:center;}
+    body.is-staff nav.tabs button .n{display:none;}
+    main{padding:14px 12px 40px;}
+    body.is-staff #tab-delivery .flex-between > div, body.is-staff #tab-signed .flex-between > div{width:100%; justify-content:space-between;}
+    body.is-staff #deliveryExportBtn, body.is-staff #signedExportBtn, body.is-staff #tab-delivery .save-all-btn, body.is-staff #tab-signed .save-all-btn, body.is-staff #tab-delivery .discard-btn, body.is-staff #tab-signed .discard-btn{display:none;}
+    .dx-grid{grid-template-columns:1fr;}
+    .dx-stat b{font-size:17px;}
+    .sx-stats{display:grid; grid-template-columns:repeat(3,1fr); gap:8px;} .sx-stat b{font-size:16px;} .sx-stat{padding:10px;}
+    .brand h1{font-size:14px; white-space:nowrap;} .status-pill{font-size:10px; max-width:42vw;} #saveStatusText{white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+    .app-top{flex-wrap:nowrap;} .brand{min-width:0;} .app-top .btn{flex:0 0 auto;}
+  }
+  .sgn-bill{font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:14px;}
+  .sgn-sub{font-size:12px; color:var(--ink-soft); margin-top:2px; white-space:normal;}
+  .sgn-bal{font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:17px;}
+  select.sgn-need{border-color:var(--amber); background:var(--amber-tint);}
+  .sgn-facts{display:flex; flex-wrap:wrap; gap:6px 22px; font-size:13px; color:var(--ink-soft); margin-bottom:12px; align-items:center;}
+  .sgn-facts input{margin-left:6px;}
+.sgn-key{background:var(--teal-tint); color:var(--teal-dark); padding:4px 10px; border-radius:999px;}
 </style>
 </head>
 <body>
@@ -396,7 +481,7 @@
       </div>
       <div class="auth-field">
         <label>Password</label>
-        <input type="password" id="loginPassword" autocomplete="current-password" required>
+        <div class="pw-wrap"><input type="password" id="loginPassword" autocomplete="current-password" required><button type="button" class="pw-toggle" id="pwToggle" aria-label="Show password">Show</button></div>
       </div>
       <button type="submit" class="auth-submit">Sign in</button>
       <div class="auth-error" id="loginError" hidden></div>
@@ -532,7 +617,7 @@ Bajaj&#9;2026-07-01&#9;2042&#9;Vishal Medicos&#9;5887"></textarea>
       </div>
     </div>
     <p class="footnote" style="margin:4px 0 8px;">Edits stay on this page until you press <strong>Save changes</strong> (or Ctrl + S) — then everything is saved in one go.</p>
-    <p class="helptext">Pulled automatically from Delivery Details where Delivery Status = Signed. Click "Collection Visits" on any bill to log every follow-up attempt — as many as it actually takes — with who went, what happened, and how much came in. Total Collected and Balance Outstanding add up automatically across all of them. Retailer, Date and Area / Beat can be filled in or corrected right in the table (all optional).</p>
+    <p class="helptext">Every bill marked Signed. Pick <strong>Assigned To</strong> and a <strong>Next Visit</strong> date right in the row, then press <strong>Save</strong> on that row. Open <strong>Details</strong> only when you need the visit history or want to add a visit.</p>
 
     <details class="panel" id="signedLoader" style="padding:14px 16px;">
       <summary style="cursor:pointer; font-weight:600; color:var(--teal);">Load signed bills from a list</summary>
@@ -692,6 +777,7 @@ Bajaj&#9;2042&#9;Sunil Garg&#9;5887"></textarea>
 
 </main>
 
+<div class="staff-bar" id="staffBar"><button class="btn ghost discard-btn" type="button" hidden>Discard</button><button class="btn primary save-all-btn" type="button" disabled>Save changes</button></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -825,7 +911,7 @@ function visitToRow(v, billId){
   };
 }
 function rowToVisit(r){
-  return { id: r.id, date: r.date||'', assignedTo: r.assigned_to||'', status: r.status||'', amount: r.amount==null?0:Number(r.amount), notes: r.notes||'' };
+  return { id: r.id, date: r.date||'', assignedTo: r.assigned_to||'', status: r.status||'', amount: r.amount==null?0:Number(r.amount), notes: r.notes||'', verified: !!r.verified };
 }
 
 /* Admin: keep the dropdowns in sync with real staff accounts. Anyone with a login can be a
@@ -964,7 +1050,7 @@ function startRealtime(){
       bill.visits = bill.visits || [];
       const i = bill.visits.findIndex(x => x.id === v.id);
       if(i === -1) bill.visits.push(v);
-      else if(JSON.stringify(visitToRow(bill.visits[i], bill.id)) === JSON.stringify(visitToRow(v, bill.id))) return;
+      else if(JSON.stringify(visitToRow(bill.visits[i], bill.id)) === JSON.stringify(visitToRow(v, bill.id)) && !!bill.visits[i].verified === !!v.verified) return;
       else bill.visits[i] = v;
       liveRender();
     })
@@ -993,6 +1079,7 @@ function markDirty(bill){
 function scheduleSaveBill(bill){ if(sb) markDirty(bill); }   // kept for the existing editing code
 function updateSaveUi(){
   const n = dirty.size;
+  document.body.classList.toggle('has-dirty', n > 0);
   $$('.save-all-btn').forEach(btn => {
     btn.disabled = n === 0 || savingAll;
     btn.textContent = savingAll ? 'Saving…' : (n ? `Save changes (${n})` : 'Save changes');
@@ -1072,7 +1159,7 @@ function scheduleSaveVisit(visit, billId){
   savePending['v_'+visit.id] = true;
   saveTimers['v_'+visit.id] = setTimeout(async () => {
     const { error } = await sb.from('visits').upsert(visitToRow(visit, billId));
-    if(error){ console.error(error); toast('Save failed — check your connection.'); setSaveStatus('idle', 'Save failed'); }
+    if(error){ visitSaveFailed(error); }
     else if(!dirty.size) setSaveStatus('idle', 'Saved');
     delete savePending['v_'+visit.id];
   }, 400);
@@ -1088,7 +1175,7 @@ async function insertVisitRemote(visit, billId){
   if(!sb) return;
   setSaveStatus('saving', 'Saving…');
   const { error } = await sb.from('visits').insert(visitToRow(visit, billId));
-  if(error){ console.error(error); toast('Save failed — check your connection.'); setSaveStatus('idle', 'Save failed'); }
+  if(error){ visitSaveFailed(error); }
   else setSaveStatus('idle', 'Saved');
 }
 async function deleteBillRemote(id){
@@ -2115,48 +2202,149 @@ function ensureDpFilterBar(){
   $('#dpAll').addEventListener('click', () => { dlxClear(); apply(''); });
   $('#dpRefresh').addEventListener('click', refreshNow);
 }
-function renderDeliveryPartnerView(){
+/* ===== Staff delivery screen: one card per bill, big tap targets (replaces the wide table) ===== */
+const dx = { q:'', chip:'todo', wired:false };
+const DX_PAID = ['Cash', 'UPI/Bank', 'Cheque'];
+const DX_BTNS = [['Cash','Cash','paid'], ['UPI/Bank','UPI / Bank','paid'], ['Cheque','Cheque','paid'],
+                 ['Signed','Signed (pay later)','signed'], ['Part Delivered','Part delivered','part'], ['Cancelled','Cancelled','bad']];
+const dxDue = b => Math.max(0, toNum(b.totalAmount) - toNum(b.discount));
+
+function dxCard(b){
+  const lock = !!b.verified, st = b.deliveryStatus || '', due = dxDue(b);
+  const amt = b.amountAtDelivery === '' || b.amountAtDelivery == null ? '' : toNum(b.amountAtDelivery);
+  const known = DX_BTNS.some(x => x[0] === st);
+  const btns = DX_BTNS.map(([val, label, kind]) =>
+    `<button type="button" class="dx-st ${kind} ${st===val?'on':''}" data-dx-status="${escapeHtml(val)}" ${lock?'disabled':''}>${escapeHtml(label)}</button>`).join('')
+    + (st && !known ? `<button type="button" class="dx-st signed on" disabled>${escapeHtml(st)}</button>` : '');
+  const showAmt = st && st !== 'Cancelled';
+  const showFull = showAmt && !lock && due > 0 && amt !== due;
+  const bal = balanceOutstanding(b);
+  return `<article class="dx-card ${dirty.has(b.id)?'dx-dirty':''} ${st && !dirty.has(b.id)?'dx-done':''} ${lock?'dx-lock':''}" data-dxcard="${b.id}">
+    <div class="dx-head">
+      <div><span class="dx-bill">${escapeHtml(b.billNo)}</span><span class="dx-co">${escapeHtml(b.company)}</span></div>
+      <div class="dx-total"><small>Bill amount</small>${sxMoney0(b.totalAmount)}</div>
+    </div>
+    <div class="dx-retailer">${b.retailer ? escapeHtml(b.retailer) : '<span class="sx-missing">Retailer not added</span>'}</div>
+    <div class="dx-meta">${[b.area, b.date ? 'Dated ' + sxDate(b.date) : '', toNum(b.discount) ? 'Discount ' + sxMoney0(b.discount) : ''].filter(Boolean).map(escapeHtml).join(' · ')}</div>
+    ${lock ? `<div class="dx-ver" style="margin-top:10px;">✓ Verified by the office — locked, cannot be changed.</div>` : ''}
+    <div class="dx-q">${st ? 'Result' : 'What happened at delivery?'}</div>
+    <div class="dx-sts">${btns}</div>
+    <div class="dx-fields">
+      ${showAmt ? `<div class="full"><label>Amount collected now${due ? ` (bill ${sxMoney0(due)})` : ''}</label>
+        <div class="dx-amt"><input type="number" inputmode="decimal" data-dxf="amountAtDelivery" placeholder="0" value="${amt}" ${lock?'disabled':''}>
+        ${showFull ? `<button type="button" class="dx-full" data-dx-full>Full ${sxMoney0(due)}</button>` : ''}</div>
+        <div class="dx-warn" data-dx-warn></div></div>` : ''}
+      <div><label>Delivery date</label><input type="date" data-dxf="deliveryDate" value="${escapeHtml(b.deliveryDate||'')}" ${lock?'disabled':''}></div>
+      <div><label>Comment</label><input type="text" data-dxf="comments" value="${escapeHtml(b.comments||'')}" placeholder="optional" ${lock?'disabled':''}></div>
+    </div>
+    ${lock ? '' : `<div class="dx-foot"><span class="dx-bal">${st ? `Balance <b>${sxMoney0(Math.max(0, bal))}</b>` : ''}</span>
+      <button type="button" class="btn ${dirty.has(b.id)?'primary':'ghost'}" data-dx-save>Save</button></div>`}
+  </article>`;
+}
+
+function dxStats(base){
+  const today = todayLocalISO();
+  const todo = base.filter(b => !b.deliveryStatus).length;
+  const cashToday = base.filter(b => b.deliveryDate === today).reduce((t, b) => t + toNum(b.amountAtDelivery), 0);
+  $('#dxStats').innerHTML = `
+    <div class="dx-stat"><small>Assigned</small><b>${base.length}</b></div>
+    <div class="dx-stat due"><small>To deliver</small><b>${todo}</b></div>
+    <div class="dx-stat ok"><small>Collected today</small><b>${sxMoney0(cashToday)}</b></div>`;
+}
+
+function dxWireCard(el){
+  const bill = bills.find(b => b.id === el.dataset.dxcard); if(!bill) return;
+  const warn = () => {
+    const w = $('[data-dx-warn]', el); if(!w) return;
+    const a = toNum(bill.amountAtDelivery);
+    w.textContent = a > dxDue(bill) + 0.5 ? `More than the bill amount (${sxMoney0(dxDue(bill))}). Check the figure.` : '';
+  };
+  const touched = () => {
+    markDirty(bill); el.classList.add('dx-dirty'); el.classList.remove('dx-done');
+    const sv = $('[data-dx-save]', el); if(sv){ sv.classList.add('primary'); sv.classList.remove('ghost'); }
+    const bl = $('.dx-bal b', el); if(bl) bl.textContent = sxMoney0(Math.max(0, balanceOutstanding(bill)));
+    dxStats(bills.filter(b => sameName(b.deliveryPartner, partnerName)));
+  };
+  warn();
+  $$('[data-dx-status]', el).forEach(btn => btn.addEventListener('click', () => {
+    const val = btn.dataset.dxStatus;
+    bill.deliveryStatus = (bill.deliveryStatus === val) ? '' : val;      // tap again to undo
+    if(bill.deliveryStatus && !bill.deliveryDate) bill.deliveryDate = todayLocalISO();
+    markDirty(bill);
+    const tmp = document.createElement('div'); tmp.innerHTML = dxCard(bill);
+    const fresh = tmp.firstElementChild; el.replaceWith(fresh); dxWireCard(fresh);
+    dxStats(bills.filter(b => sameName(b.deliveryPartner, partnerName)));
+  }));
+  $$('[data-dxf]', el).forEach(inp => inp.addEventListener('input', () => {
+    const f = inp.dataset.dxf;
+    bill[f] = f === 'amountAtDelivery' ? (inp.value === '' ? '' : toNum(inp.value)) : inp.value;
+    warn(); touched();
+  }));
+  const full = $('[data-dx-full]', el);
+  if(full) full.addEventListener('click', () => {
+    bill.amountAtDelivery = dxDue(bill);
+    const inp = $('[data-dxf="amountAtDelivery"]', el); inp.value = bill.amountAtDelivery;
+    full.remove(); warn(); touched();
+  });
+  const sv = $('[data-dx-save]', el);
+  if(sv) sv.addEventListener('click', async () => {
+    if(!dirty.has(bill.id)){ toast('Nothing changed.'); return; }
+    if(toNum(bill.amountAtDelivery) > dxDue(bill) + 0.5 && !confirm(`You entered more than the bill amount ${sxMoney0(dxDue(bill))}. Save anyway?`)) return;
+    await saveAllChanges();
+  });
+}
+
+function ensureDxUi(){
+  if($('#dxTop')) return;
   ensureDpFilterBar();
+  const top = document.createElement('div');
+  top.id = 'dxTop';
+  top.innerHTML = `<div class="dx-stats" id="dxStats"></div>
+    <div class="dx-tools"><input type="search" id="dxSearch" placeholder="Search bill number or retailer" autocomplete="off"></div>
+    <div class="dx-chips" id="dxChips"></div>
+    <details class="dx-more"><summary>More filters (date, company, area…)</summary></details>`;
+  $('#dpFilterBar').before(top);
+  $('.dx-more', top).appendChild($('#dpFilterBar'));
+  $('#dxSearch').addEventListener('input', e => { dx.q = e.target.value; pageState.delivery = 0; renderDelivery(); });
+  $('#dxChips').addEventListener('click', e => {
+    const c = e.target.closest('[data-chip]'); if(!c) return;
+    dx.chip = c.dataset.chip; pageState.delivery = 0; renderDelivery();
+  });
+}
+
+function renderDeliveryPartnerView(){
+  ensureDxUi();
+  const today = todayLocalISO();
   const base = bills.filter(b => sameName(b.deliveryPartner, partnerName));   // bills I deliver (collection-only bills live in Signed Bills)
   dlxFill(base);
-  const mine = dlxApply(base).filter(b => !dpFilterDate || b.deliveryDate === dpFilterDate)
-    .sort(cmpVoucherDesc);   // always highest voucher number first, so a bill is quick to find
+  dxStats(base);
+  const chips = [
+    ['todo',  'To deliver', b => !b.deliveryStatus],
+    ['today', 'Today',      b => b.deliveryDate === today],
+    ['done',  'Done',       b => !!b.deliveryStatus],
+    ['all',   'All',        () => true],
+  ];
+  $('#dxChips').innerHTML = chips.map(([k, label, fn]) =>
+    `<button type="button" class="dx-chip ${dx.chip===k?'on':''}" data-chip="${k}">${label}<b>${base.filter(fn).length}</b></button>`).join('');
+  if($('#dxSearch').value !== dx.q) $('#dxSearch').value = dx.q;
+  const chipFn = chips.find(c => c[0] === dx.chip)[2], q = normKey(dx.q);
+  const mine = dlxApply(base).filter(b => (!dpFilterDate || b.deliveryDate === dpFilterDate) && chipFn(b)
+      && (!q || normKey(`${b.billNo} ${b.retailer}`).includes(q)))
+    .sort(cmpVoucherDesc);   // highest voucher number first
   deliveryExportRows = mine;
-  $('#deliveryCount').textContent = (dpFilterDate || dlxActive())
-    ? `${mine.length} of ${base.length} bills match your filters${SORT_NOTE}`
-    : `${base.length} bills assigned to you${SORT_NOTE}`;
+  $('#deliveryCount').textContent = `${mine.length} of ${base.length} bills`;
   const wrap = $('#deliveryTableWrap');
+  wrap.classList.remove('table-wrap');
   if(!mine.length){
-    wrap.innerHTML = base.length
-      ? emptyState('No bills match these filters', 'Change the filters, or press “Show all”.')
-      : emptyState('No bills assigned yet', 'Bills the office assigns to you will show up here.');
+    wrap.innerHTML = !base.length ? emptyState('No bills assigned yet', 'Bills the office assigns to you will show up here.')
+      : dx.chip === 'todo' && !q && !dlxActive() && !dpFilterDate ? emptyState('All delivered 🎉', 'Nothing left to deliver. Tap “Done” to review, or “All”.')
+      : emptyState('No bills match', 'Change the search or filter, or tap “All”.');
     $('#deliveryPager').innerHTML = '';
     return;
   }
-  const {slice} = paginate(mine, 'delivery');
-  const rows = slice.map(b => { const lock = b.verified ? 'disabled' : ''; return `<tr data-id="${b.id}"${dirty.has(b.id) ? ' class="dirty-row"' : ''}>
-      <td>${escapeHtml(b.company)}</td>
-      <td class="mono">${escapeHtml(b.date)}</td>
-      <td>${escapeHtml(b.billNo)}</td>
-      <td>${escapeHtml(b.retailer)}</td>
-      <td class="num mono">${fmtMoney(b.totalAmount)}</td>
-      <td>${escapeHtml(b.area||'')}</td>
-      <td><input type="date" data-field="deliveryDate" value="${b.deliveryDate||''}" ${lock}></td>
-      <td><select data-field="deliveryStatus" ${lock}>${STATUS_OPTIONS.map(o=>`<option value="${o}" ${b.deliveryStatus===o?'selected':''}>${o||'—'}</option>`).join('')}</select></td>
-      <td><input type="number" class="num" data-field="amountAtDelivery" value="${b.amountAtDelivery??''}" style="min-width:90px;" ${lock}></td>
-      <td class="num mono">${b.discount===''?'':fmtMoney(b.discount)}</td>
-      <td><input type="text" data-field="comments" value="${escapeHtml(b.comments||'')}" style="min-width:110px;" ${lock}></td>
-      <td class="num mono">${fmtMoney(balanceOutstanding(b))}</td>
-      <td>${b.verified ? '<span class="badge settled">Verified ✓</span>' : ''}</td>
-    </tr>`; }).join('');
-  wrap.innerHTML = `<table>
-    <thead><tr>
-      <th>Company</th><th>Billing date</th><th>Vch/Bill No</th><th>Retailer</th><th class="num">Total Amount</th><th>Area</th>
-      <th>Delivery Date</th><th>Delivery Status</th><th class="num">Amount Collected</th><th class="num">Discount</th><th>Comments</th><th class="num">Balance</th><th>Office check</th>
-    </tr></thead>
-    <tbody>${rows}</tbody>
-  </table>`;
-  wireEditableRows(wrap, mine);
+  const { slice } = paginate(mine, 'delivery');
+  wrap.innerHTML = `<div class="dx-grid">${slice.map(dxCard).join('')}</div>`;
+  $$('[data-dxcard]', wrap).forEach(dxWireCard);
   renderPager($('#deliveryPager'), 'delivery', mine, renderDelivery);
 }
 
@@ -2301,7 +2489,7 @@ function applySignedFilters(list){
   });
 }
 
-const COL_COUNT_SIGNED = 15; // for the expanded detail row's colspan
+const COL_COUNT_SIGNED = 8; // for the expanded detail row's colspan
 
 function renderSigned(){
   wireSignedFilters();
@@ -2344,68 +2532,58 @@ function renderSigned(){
     return;
   }
 
+  const assignOpts = b => [...ASSIGNED_FOR_OPTIONS, ...(b.assignedTo && !ASSIGNED_FOR_OPTIONS.some(n => sameName(n, b.assignedTo)) ? [b.assignedTo] : [])]
+    .map(n => `<option value="${escapeHtml(n)}" ${sameName(n, b.assignedTo) ? 'selected' : ''}>${escapeHtml(n)}</option>`).join('');
   const rows = slice.map(b => {
-    const bal = balanceOutstanding(b);
-    const collected = totalCollected(b);
-    const visits = b.visits || [];
+    const bal = balanceOutstanding(b), collected = totalCollected(b), visits = b.visits || [];
     const expanded = expandedSignedIds.has(b.id);
-    const lastVisit = visits.length ? [...visits].sort((x,y)=>(x.date||'').localeCompare(y.date||''))[visits.length-1] : null;
-
-    const lockEdit = (isStaff() && b.verified) ? 'disabled' : '';   // the office has locked this bill for the partner
-    // Partners / sales persons may only FILL IN an empty retailer or bill date; once it is saved, only the office can change it.
-    // (Checked against the saved value, so a value typed but not yet saved can still be corrected.)
-    const snap = b._snap || {};
-    const lockRet  = (isStaff() && (b.verified || String(snap.retailer||'').trim())) ? 'disabled' : '';
-    const lockDate = (isStaff() && (b.verified || String(snap.date||'').trim())) ? 'disabled' : '';
-    const lockTip  = 'Already filled in — only the office can change it';
+    const last = [...visits].sort((x,y) => (x.date||'').localeCompare(y.date||'')).pop() || null;
+    const unassigned = !String(b.assignedTo||'').trim();
+    const vsum = last ? `${visits.length} visit${visits.length===1?'':'s'} · last ${escapeHtml(sxDate(last.date)||'—')} · ${escapeHtml(last.status||'no result')}${last.verified ? ' · ✓ verified' : ''}` : 'No visits yet';
     const mainRow = `<tr data-id="${b.id}"${dirty.has(b.id) ? ' class="dirty-row"' : ''}>
-      <td><input type="date" data-field="date" value="${escapeHtml(b.date||'')}" ${lockDate} ${lockDate ? `title="${lockTip}"` : ''}></td>
-      <td class="mono">${escapeHtml(b.deliveryDate)}</td>
-      <td>${escapeHtml(b.company)}</td>
-      <td>${escapeHtml(b.billNo)}</td>
-      <td><input type="text" data-field="retailer" value="${escapeHtml(b.retailer||'')}" placeholder="Add retailer" style="min-width:140px;" ${lockRet} ${lockRet ? `title="${lockTip}"` : ''}></td>
-      <td><input type="text" data-field="area" list="signedAreaList" value="${escapeHtml(b.area||'')}" placeholder="Add beat" style="min-width:100px;" ${lockEdit}></td>
-      <td>${escapeHtml(b.salesPerson||'')}</td>
-      <td>${isStaff() ? escapeHtml(b.assignedTo||'') : `<select data-field="assignedTo" style="min-width:140px;" ${hasAssignCol ? '' : 'disabled title="Run the SQL update first (adds the Assigned To column)"'}>
-          <option value="">— Not assigned —</option>
-          ${[...ASSIGNED_FOR_OPTIONS, ...(b.assignedTo && !ASSIGNED_FOR_OPTIONS.some(n => sameName(n, b.assignedTo)) ? [b.assignedTo] : [])]
-              .map(n => `<option value="${escapeHtml(n)}" ${sameName(n, b.assignedTo) ? 'selected' : ''}>${escapeHtml(n)}</option>`).join('')}
-        </select>`}</td>
-      <td>${escapeHtml(b.deliveryPartner||'')}</td>
-      <td class="num mono">${fmtMoney(b.totalAmount)}</td>
-      <td class="num mono">${fmtMoney(paidAtDeliveryPlusDiscount(b))}</td>
-      <td><input type="date" data-field="nextVisitPlanned" value="${b.nextVisitPlanned||''}"></td>
-      <td>
-        <button class="btn ghost sm" data-toggle-visits="${b.id}">
-          <div class="visit-toggle">
-            <span class="visit-summary">${visits.length
-              ? `<span class="cnt">${visits.length} visit${visits.length===1?'':'s'}</span><br><span class="last">last ${escapeHtml(lastVisit.date||'—')} · ${escapeHtml(lastVisit.status||'no status')}</span>`
-              : `<span class="none">No visits yet</span>`}</span>
-          </div>
-          ${expanded ? '▾' : '▸'}
-        </button>
-      </td>
-      <td class="num mono">${fmtMoney(collected)}</td>
-      <td class="num mono" style="color:${bal>0?'var(--brick)':'var(--green)'}; font-weight:600;">${fmtMoney(bal)}</td>
+      <td><div class="sgn-bill">${escapeHtml(b.billNo)}</div><div class="sgn-sub">${escapeHtml(b.company)}${b.deliveryPartner ? ' · by ' + escapeHtml(b.deliveryPartner) : ''}</div></td>
+      <td><input type="text" data-field="retailer" value="${escapeHtml(b.retailer||'')}" placeholder="Add retailer" style="min-width:150px;"></td>
+      <td><input type="text" data-field="area" list="signedAreaList" value="${escapeHtml(b.area||'')}" placeholder="Add beat" style="min-width:100px;"></td>
+      <td class="num"><div class="sgn-bal" style="color:${bal>0?'var(--brick)':'var(--green)'}">${fmtMoney(Math.max(0, bal))}</div><div class="sgn-sub">of ${fmtMoney(b.totalAmount)} · got ${fmtMoney(collected)}</div></td>
+      <td><select data-field="assignedTo" class="${unassigned ? 'sgn-need' : ''}" style="min-width:150px;" ${hasAssignCol ? '' : 'disabled title="Run the SQL update first (adds the Assigned To column)"'}>
+          <option value="">— Not assigned —</option>${assignOpts(b)}</select></td>
+      <td><input type="date" data-field="nextVisitPlanned" value="${escapeHtml(b.nextVisitPlanned||'')}"></td>
+      <td class="sgn-sub">${vsum}</td>
+      <td style="white-space:nowrap;"><button type="button" class="btn ${dirty.has(b.id)?'primary':'ghost'} sm" data-rowsave>Save</button>
+        <button type="button" class="btn ghost sm" data-toggle-visits="${b.id}">${expanded ? '▾' : '▸'} Details</button></td>
     </tr>`;
-
     const detailRow = expanded ? `<tr class="visit-log-row" data-detail-for="${b.id}">
-      <td colspan="${COL_COUNT_SIGNED}">${renderVisitLogPanel(b)}</td>
+      <td colspan="${COL_COUNT_SIGNED}">
+        <div class="sgn-facts"><span class="sgn-key">Assigned to: <b>${escapeHtml(b.assignedTo||'Not assigned')}</b></span><span class="sgn-key">Next visit: <b>${escapeHtml(sxDate(b.nextVisitPlanned)||'Not set')}</b></span><span>Bill date <input type="date" data-field="date" value="${escapeHtml(b.date||'')}"></span>
+          <span>Delivered ${escapeHtml(sxDate(b.deliveryDate)||'—')}</span><span>Sales person: ${escapeHtml(b.salesPerson||'—')}</span><span>Delivery partner: ${escapeHtml(b.deliveryPartner||'—')}</span>
+          <span>Paid at delivery + discount: ${fmtMoney(paidAtDeliveryPlusDiscount(b))}</span></div>
+        ${renderVisitLogPanel(b)}</td>
     </tr>` : '';
-
     return mainRow + detailRow;
   }).join('');
 
   wrap.innerHTML = `<datalist id="signedAreaList">${areas.map(a => `<option value="${escapeHtml(a)}">`).join('')}</datalist><table>
     <thead><tr>
-      <th>Date</th><th>Delivery Date</th><th>Company</th><th>Vch/Bill No</th><th>Retailer</th><th>Area / Beat</th><th>Sales Person</th><th>Assigned To</th><th>Delivery Partner</th>
-      <th class="num">Bill Amount</th><th class="num">Paid at Delivery+Discount</th><th>Next Visit Planned</th><th>Collection Visits</th>
-      <th class="num">Total Collected</th><th class="num">Balance Outstanding</th>
+      <th>Bill</th><th>Retailer</th><th>Area / Beat</th><th class="num">Balance</th><th>Assigned To</th><th>Next Visit</th><th>Visits</th><th></th>
     </tr></thead>
     <tbody>${rows}</tbody>
   </table>`;
 
-  wireEditableRows(wrap, sorted);
+  // edit straight in the row: nothing re-renders while typing, so a click on Save is never lost
+  $$('[data-field]', wrap).forEach(el => {
+    const holder = el.closest('tr'), id = holder.dataset.id || holder.dataset.detailFor;
+    const bill = bills.find(b => b.id === id); if(!bill) return;
+    el.addEventListener(el.tagName === 'SELECT' ? 'change' : 'input', () => {
+      bill[el.dataset.field] = el.value; markDirty(bill);
+      const row = $(`tr[data-id="${id}"]`, wrap); row.classList.add('dirty-row');
+      const sv = $('[data-rowsave]', row); sv.classList.add('primary'); sv.classList.remove('ghost');
+      if(el.dataset.field === 'assignedTo') el.classList.toggle('sgn-need', !el.value);
+    });
+  });
+  $$('[data-rowsave]', wrap).forEach(btn => btn.addEventListener('click', async () => {
+    if(!dirty.has(btn.closest('tr').dataset.id)){ toast('Nothing changed on this bill.'); return; }
+    await saveAllChanges();
+  }));
   $$('[data-toggle-visits]', wrap).forEach(btn => {
     btn.addEventListener('click', () => {
       const id = btn.dataset.toggleVisits;
@@ -2518,7 +2696,7 @@ function renderSignedStaff(signed){
       return `<li><div class="top"><span>${escapeHtml(sxDate(v.date) || 'No date')} · ${escapeHtml(v.status || 'no result')}${mine ? '' : ` · <i>${escapeHtml(v.assignedTo||'')}</i>`}</span>
         <span class="amt">${toNum(v.amount) ? sxMoney0(v.amount) : ''}</span></div>
         ${v.notes ? `<div class="note">${escapeHtml(v.notes)}</div>` : ''}
-        ${mine ? `<button type="button" data-sx-edit="${v.id}">Edit</button>` : ''}</li>`;
+        ${v.verified ? `<div class="sx-locked">🔒 Verified by the office — locked</div>` : (mine ? `<button type="button" data-sx-edit="${v.id}">Edit</button>` : '')}</li>`;
     }).join('')}</ul>` : `<div class="sx-locked">No visits logged yet.</div>`;
 
     const panel = !open ? '' : `<div class="sx-panel">
@@ -2526,9 +2704,14 @@ function renderSignedStaff(signed){
         <h4>Log a visit</h4>
         <div class="sx-form" data-sx-form>
           <div><label>Date</label><input type="date" class="sx-v-date" value="${today}"></div>
-          <div><label>Result</label><select class="sx-v-status">${statusOpts}</select></div>
-          <div><label>Amount collected</label><input type="number" inputmode="decimal" class="sx-v-amount" placeholder="0"></div>
+          <div class="full"><label>What happened?</label><input type="hidden" class="sx-v-status" value="">
+            <div class="sx-res">${COLLECTION_STATUS_OPTIONS.filter(Boolean).map(o => `<button type="button" class="sx-resbtn ${/^not/i.test(o)?'bad':'ok'}" data-sx-res="${escapeHtml(o)}">${escapeHtml(o.replace('Collected- ','Paid · '))}</button>`).join('')}</div></div>
+          <div class="full"><label>Amount collected</label>
+            <div class="sx-amtrow"><input type="number" inputmode="decimal" class="sx-v-amount" placeholder="0">
+            ${bal > 0 ? `<button type="button" class="sx-fullbtn" data-sx-full style="padding:0 12px;">Full ${sxMoney0(bal)}</button>` : ''}</div></div>
           <div class="full"><label>Notes</label><input type="text" class="sx-v-notes" placeholder="e.g. shop closed, promised Friday"></div>
+          <div class="full"><label>Next visit date</label><input type="date" data-sxf="nextVisitPlanned" value="${escapeHtml(b.nextVisitPlanned||'')}">
+            <div class="sx-quick">${[['Tomorrow',1],['In 3 days',3],['Next week',7]].map(([l,n]) => `<button type="button" data-sx-next="${n}">${l}</button>`).join('')}<button type="button" data-sx-next="0">Clear</button></div></div>
         </div>
         <div class="sx-actions">
           <button type="button" class="btn primary" data-sx-savevisit="${b.id}">Save visit</button>
@@ -2546,7 +2729,6 @@ function renderSignedStaff(signed){
                        : `<input type="date" data-sxf="date" value="${escapeHtml(b.date||'')}">`}</div>
           <div><label>Beat / area</label>
             <input type="text" data-sxf="area" list="sxAreaList" value="${escapeHtml(b.area||'')}" placeholder="Add beat" ${b.verified?'disabled':''}></div>
-          <div class="full"><label>Next visit date</label><input type="date" data-sxf="nextVisitPlanned" value="${escapeHtml(b.nextVisitPlanned||'')}"></div>
         </div>
         <div class="sx-actions"><button type="button" class="btn ${dirty.has(b.id)?'primary':'ghost'}" data-sx-savedetails>Save details</button></div>
       </section>
@@ -2596,8 +2778,21 @@ function renderSignedStaff(signed){
     // visit form: add, or edit one of my own visits
     const form = $('[data-sx-form]', el), saveBtn = $('[data-sx-savevisit]', el), cancelBtn = $('[data-sx-canceledit]', el);
     const vDate = $('.sx-v-date', form), vStatus = $('.sx-v-status', form), vAmount = $('.sx-v-amount', form), vNotes = $('.sx-v-notes', form);
+    const markRes = () => $$('[data-sx-res]', el).forEach(x => x.classList.toggle('on', x.dataset.sxRes === vStatus.value));
+    $$('[data-sx-res]', el).forEach(x => x.addEventListener('click', () => {
+      vStatus.value = (vStatus.value === x.dataset.sxRes) ? '' : x.dataset.sxRes;
+      vStatus.dispatchEvent(new Event('change')); markRes();
+    }));
+    const fullB = $('[data-sx-full]', el);
+    if(fullB) fullB.addEventListener('click', () => { vAmount.value = Math.max(0, info.get(bill.id).bal); });
+    $$('[data-sx-next]', el).forEach(x => x.addEventListener('click', () => {
+      const n = +x.dataset.sxNext, inp = $('[data-sxf="nextVisitPlanned"]', el);
+      const d = new Date(); d.setDate(d.getDate() + n);
+      inp.value = n ? new Date(d.getTime() - d.getTimezoneOffset()*60000).toISOString().slice(0,10) : '';
+      inp.dispatchEvent(new Event('input'));
+    }));
     let editingId = null;
-    const resetForm = () => { editingId = null; vDate.value = today; vStatus.value = ''; vAmount.value = ''; vNotes.value = ''; saveBtn.textContent = 'Save visit'; cancelBtn.hidden = true; };
+    const resetForm = () => { editingId = null; vDate.value = today; vStatus.value = ''; vAmount.value = ''; vNotes.value = ''; saveBtn.textContent = 'Save visit'; cancelBtn.hidden = true; markRes(); };
     vStatus.addEventListener('change', () => {          // collected in full is the common case: pre-fill the balance
       if(/^collected/i.test(vStatus.value) && !vAmount.value && info.get(bill.id).bal > 0) vAmount.value = info.get(bill.id).bal;
     });
@@ -2605,7 +2800,7 @@ function renderSignedStaff(signed){
     $$('[data-sx-edit]', el).forEach(btn => btn.addEventListener('click', () => {
       const v = (bill.visits||[]).find(x => x.id === btn.dataset.sxEdit); if(!v) return;
       editingId = v.id; vDate.value = v.date || today; vStatus.value = v.status || ''; vAmount.value = v.amount || ''; vNotes.value = v.notes || '';
-      saveBtn.textContent = 'Update visit'; cancelBtn.hidden = false;
+      saveBtn.textContent = 'Update visit'; cancelBtn.hidden = false; markRes();
       form.scrollIntoView({ behavior:'smooth', block:'center' });
     }));
     saveBtn.addEventListener('click', () => {
@@ -2625,7 +2820,8 @@ function renderSignedStaff(signed){
         insertVisitRemote(v, bill.id);
         toast('Visit saved.');
       }
-      renderSigned();
+      expandedSignedIds.delete(bill.id);                 // close the card so the list stays short
+      if(dirty.has(bill.id)) saveAllChanges(); else renderSigned();   // a next-visit date set above is saved together with the visit
     });
   });
   renderPager($('#signedPager'), 'signed', sorted, renderSigned);
@@ -2637,6 +2833,12 @@ function renderVisitLogPanel(bill){
   const visits = [...(bill.visits||[])].sort((a,b) => (a.date||'').localeCompare(b.date||''));
   const statusOpts = sel => COLLECTION_STATUS_OPTIONS.map(o=>`<option value="${o}" ${sel===o?'selected':''}>${o||'—'}</option>`).join('');
   const rowHtml = v => {
+    if(v.verified){      // checked by the office: read-only for everyone until the office removes the verification
+      return `<tr data-visit-id="${v.id}">
+        <td class="mono">${escapeHtml(v.date||'')}</td><td>${escapeHtml(v.assignedTo||'')}</td><td>${escapeHtml(v.status||'—')}</td>
+        <td class="num mono">${fmtMoney(v.amount)}</td><td>${escapeHtml(v.notes||'')}</td>
+        <td style="white-space:nowrap;"><span class="badge settled">Verified ✓</span>${staff ? '' : ` <button class="btn ghost sm" data-unverify-visit="${v.id}">Undo</button>`}</td></tr>`;
+    }
     if(staff && !sameName(v.assignedTo, partnerName)){      // someone else's visit: visible so balances add up, but read-only
       return `<tr data-visit-id="${v.id}">
         <td class="mono">${escapeHtml(v.date||'')}</td><td>${escapeHtml(v.assignedTo||'')}</td><td>${escapeHtml(v.status||'—')}</td>
@@ -2668,7 +2870,7 @@ function renderVisitLogPanel(bill){
       <div><label>Assigned To</label>
         ${staff ? `<div style="padding:9px 0; font-weight:600;">${escapeHtml(partnerName)}</div>` : `<select class="va-assigned">
           <option value="">— choose —</option>
-          ${ASSIGNED_FOR_OPTIONS.map(n=>`<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join('')}
+          ${ASSIGNED_FOR_OPTIONS.map(n=>`<option value="${escapeHtml(n)}" ${sameName(n, bill.assignedTo)?'selected':''}>${escapeHtml(n)}</option>`).join('')}
         </select>`}
       </div>
       <div><label>Status</label>
@@ -2681,6 +2883,9 @@ function renderVisitLogPanel(bill){
 }
 
 function wireVisitLogPanel(tr, bill){
+  $$('[data-unverify-visit]', tr).forEach(btn => btn.addEventListener('click', () => {
+    if(confirm('Remove verification? They will be able to edit this collection again.')) setVisitsVerified([btn.dataset.unverifyVisit], false);
+  }));
   $$('[data-del-visit]', tr).forEach(btn => {
     btn.addEventListener('click', () => {
       if(!confirm('Delete this visit entry?')) return;
@@ -2776,17 +2981,81 @@ async function setVerified(ids, value){
   renderAgent();
 }
 
+/* Collections (visits on Signed bills) dated `date` and assigned to `name`: [bill, visit] pairs */
+function visitsOn(name, date){
+  const out = [];
+  bills.forEach(b => {
+    if((b.deliveryStatus||'').toLowerCase() !== 'signed') return;
+    (b.visits||[]).forEach(v => { if(v.date === date && sameName(v.assignedTo, name)) out.push([b, v]); });
+  });
+  return out.sort((x, y) => cmpVoucherDesc(x[0], y[0]));
+}
+/* Office check for collections: locks / unlocks individual visits (needs verify_collection_visits.sql run once in Supabase) */
+async function setVisitsVerified(ids, value){
+  if(!sb || !ids.length) return;
+  if(value && dirty.size){ toast('You have unsaved changes — press Save changes first, then verify.'); return; }
+  setSaveStatus('saving', 'Saving…');
+  const chunks = []; for(let i = 0; i < ids.length; i += 100) chunks.push(ids.slice(i, i + 100));
+  const findVisit = id => { for(const b of bills){ const v = (b.visits||[]).find(x => x.id === id); if(v) return [b, v]; } return null; };
+  if(value){
+    const fresh = [];
+    for(const c of chunks){
+      const { data, error: fe } = await sb.from('visits').select('id,date,assigned_to,status,amount,notes').in('id', c);
+      if(fe){ toast('Could not check the collections — ' + fe.message); setSaveStatus('idle', 'Failed'); return; }
+      fresh.push(...data);
+    }
+    const changed = fresh.length !== ids.length || fresh.some(r => {
+      const f = findVisit(r.id); if(!f) return true;
+      const row = visitToRow(f[1], f[0].id);
+      return ['date','assigned_to','status','notes'].some(k => (row[k] ?? null) !== (r[k] ?? null)) || Number(row.amount) !== Number(r.amount ?? 0);
+    });
+    if(changed){
+      await loadData();
+      toast('Someone changed these collections after you opened the page. Refreshed — please review and verify again.');
+      return;
+    }
+  }
+  const { data: { session } } = await sb.auth.getSession();
+  const patch = value
+    ? { verified: true, verified_at: new Date().toISOString(), verified_by: session?.user?.id ?? null }
+    : { verified: false, verified_at: null, verified_by: null };
+  for(const c of chunks){
+    const { error } = await sb.from('visits').update(patch).in('id', c);
+    if(error){
+      console.error(error);
+      toast(/column|verified/i.test(error.message || '') ? 'Run verify_collection_visits.sql in Supabase once, then try again.' : 'Could not update verification — ' + error.message);
+      setSaveStatus('idle', 'Failed'); return;
+    }
+  }
+  ids.forEach(id => { const f = findVisit(id); if(f) f[1].verified = value; });
+  setSaveStatus('idle', 'Saved');
+  toast(value ? `${ids.length} collection${ids.length===1?'':'s'} verified and locked.` : 'Verification removed — they can edit that collection again.');
+  renderCurrentTab();
+}
+/* a staff save was refused because the office verified the collection in the meantime */
+function visitSaveFailed(error){
+  console.error(error);
+  if(/verified/i.test((error && error.message) || '')){ toast('The office has verified this collection — it is locked.'); setSaveStatus('idle', 'Locked'); loadData(); }
+  else { toast('Save failed — check your connection.'); setSaveStatus('idle', 'Save failed'); }
+}
+
 function renderAgent(){
   const dateInput = $('#agentDateInput');
   if(!dateInput._wired){
     dateInput.addEventListener('change', renderAgent);
     $('#agentRefreshBtn').addEventListener('click', refreshNow);
-    $('#agentPartnerWrap').addEventListener('click', (e) => {
+    const agentClick = (e) => {
       const btn = e.target.closest('button'); if(!btn) return;
       const d = btn.dataset;
       if(d.expand !== undefined){
         agentExpanded.has(d.expand) ? agentExpanded.delete(d.expand) : agentExpanded.add(d.expand);
         renderAgent();
+      } else if(d.verifyVisit){ setVisitsVerified([d.verifyVisit], true); }
+      else if(d.unverifyVisit){
+        if(confirm('Remove verification? They will be able to edit this collection again.')) setVisitsVerified([d.unverifyVisit], false);
+      } else if(d.verifyVisits !== undefined){
+        const ids = visitsOn(d.verifyVisits, $('#agentDateInput').value).filter(([b, v]) => !v.verified).map(([b, v]) => v.id);
+        if(ids.length && confirm(`Verify ${ids.length} collection${ids.length===1?'':'s'} for ${d.verifyVisits}? They will no longer be able to edit them.`)) setVisitsVerified(ids, true);
       } else if(d.verify){ setVerified([d.verify], true); }
       else if(d.unverify){
         if(confirm('Remove verification? The delivery partner will be able to edit this bill again.')) setVerified([d.unverify], false);
@@ -2795,7 +3064,9 @@ function renderAgent(){
         const ids = bills.filter(b => (b.deliveryPartner||'').trim() === d.verifyAll && b.deliveryDate === date && !b.verified).map(b => b.id);
         if(ids.length && confirm(`Verify ${ids.length} bill${ids.length===1?'':'s'} for ${d.verifyAll}? They will no longer be able to edit them.`)) setVerified(ids, true);
       }
-    });
+    };
+    $('#agentPartnerWrap').addEventListener('click', agentClick);
+    $('#agentSalesWrap').addEventListener('click', agentClick);
     dateInput._wired = true;
   }
   if(!dateInput.value){
@@ -2847,7 +3118,31 @@ function renderAgent(){
     return groups;
   }
 
-  function renderPartnerDetail(name, pBills){
+  function renderCollections(name){
+    const vs = visitsOn(name, selDate);
+    if(!vs.length) return `<div class="footnote" style="margin-top:10px;">No collections on signed bills logged for ${escapeHtml(name)} on this date.</div>`;
+    const un = vs.filter(([b, v]) => !v.verified).length;
+    const body = vs.map(([b, v]) => `<tr>
+        <td>${escapeHtml(b.billNo)}</td><td>${escapeHtml(b.retailer)}</td>
+        <td class="num mono">${fmtMoney(b.totalAmount)}</td>
+        <td>${v.status ? `<span class="badge ${/^collected/i.test(v.status) ? 'settled' : 'pending'}">${escapeHtml(v.status)}</span>` : '<span class="footnote">no result</span>'}</td>
+        <td class="num mono">${toNum(v.amount) ? fmtMoney(v.amount) : '—'}</td>
+        <td class="num mono">${fmtMoney(balanceOutstanding(b))}</td>
+        <td>${escapeHtml(v.notes||'')}</td>
+        <td style="white-space:nowrap;">${v.verified
+          ? `<span class="badge settled">Verified ✓</span> <button class="btn ghost sm" data-unverify-visit="${v.id}">Undo</button>`
+          : `<button class="btn primary sm" data-verify-visit="${v.id}">Verify</button>`}</td>
+      </tr>`).join('');
+    return `<div class="flex-between" style="margin:16px 0 8px;">
+        <strong>Collections on signed bills — ${escapeHtml(selDate)}</strong>
+        ${un ? `<button class="btn primary sm" data-verify-visits="${escapeHtml(name)}">Verify all collections (${un})</button>` : '<span class="badge settled">All verified ✓</span>'}
+      </div>
+      <div style="overflow-x:auto;"><table>
+        <thead><tr><th>Bill No</th><th>Retailer</th><th class="num">Bill</th><th>Result</th><th class="num">Collected</th><th class="num">Balance now</th><th>Notes</th><th>Office check</th></tr></thead>
+        <tbody>${body}</tbody></table></div>`;
+  }
+
+  function renderPartnerDetail(name, pBills, kind){
     const unverified = pBills.filter(b => !b.verified);
     const noDate = bills.filter(b => (b.deliveryPartner||'').trim() === name && !b.deliveryDate).length;
     const body = [...pBills].sort(cmpVoucherDesc).map(b => `<tr>
@@ -2868,11 +3163,12 @@ function renderAgent(){
       : `<div class="footnote">No bills for ${escapeHtml(name)} on this date.</div>`;
     return `<tr><td colspan="9" style="background:#faf8f2; padding:12px 16px;">
       <div class="flex-between" style="margin-bottom:8px;">
-        <strong>${escapeHtml(name)} — bills for ${escapeHtml(selDate)}</strong> <span class="footnote">· sorted by voucher no., high to low</span>
+        <strong>${escapeHtml(name)} — ${kind === 'sales' ? 'collections for' : 'bills for'} ${escapeHtml(selDate)}</strong> ${kind === 'sales' ? '' : '<span class="footnote">· sorted by voucher no., high to low</span>'}
         ${unverified.length ? `<button class="btn primary sm" data-verify-all="${escapeHtml(name)}">Verify all (${unverified.length})</button>` : (pBills.length ? '<span class="badge settled">All verified ✓</span>' : '')}
       </div>
-      ${table}
-      <div class="footnote">Verifying locks a bill: the delivery partner can no longer edit it. “Undo” unlocks it.${noDate ? ` ${noDate} bill${noDate===1?'':'s'} assigned to ${escapeHtml(name)} ${noDate===1?'has':'have'} no delivery date yet and ${noDate===1?'isn\'t':'aren\'t'} listed here.` : ''}</div>
+      ${kind === 'sales' ? '' : table}
+      ${renderCollections(name)}
+      <div class="footnote">Verifying locks a bill or collection: the delivery partner / sales person can no longer edit it. “Undo” unlocks it.${noDate ? ` ${noDate} bill${noDate===1?'':'s'} assigned to ${escapeHtml(name)} ${noDate===1?'has':'have'} no delivery date yet and ${noDate===1?'isn\'t':'aren\'t'} listed here.` : ''}</div>
     </td></tr>`;
   }
 
@@ -2885,12 +3181,16 @@ function renderAgent(){
       Object.keys(totals).forEach(t => totals[t]+=g[t]);
       let extraHead = '', extraTail = '', detail = '';
       if(expandable){
-        const pBills = dayBills.filter(b => (b.deliveryPartner||'').trim() === k);
-        const done = pBills.filter(b => b.verified).length;
-        const open = agentExpanded.has(k);
-        extraHead = `<td><button class="btn ghost sm" data-expand="${escapeHtml(k)}" title="Show the bills">${open ? '▾' : '▸'}</button></td>`;
-        extraTail = `<td>${pBills.length ? `<span class="badge ${done===pBills.length ? 'settled' : 'pending'}">${done}/${pBills.length} verified</span>` : ''}</td>`;
-        if(open) detail = renderPartnerDetail(k, pBills);
+        const isSales = expandable === 'sales';
+        const pBills = isSales ? [] : dayBills.filter(b => (b.deliveryPartner||'').trim() === k);
+        const colls = visitsOn(k, selDate);
+        const total = pBills.length + colls.length;
+        const done = pBills.filter(b => b.verified).length + colls.filter(([b, v]) => v.verified).length;
+        const ek = isSales ? 'S:' + k : k;
+        const open = agentExpanded.has(ek);
+        extraHead = `<td><button class="btn ghost sm" data-expand="${escapeHtml(ek)}" title="Show the bills and collections">${open ? '▾' : '▸'}</button></td>`;
+        extraTail = `<td>${total ? `<span class="badge ${done===total ? 'settled' : 'pending'}">${done}/${total} verified</span>` : ''}</td>`;
+        if(open) detail = renderPartnerDetail(k, pBills, expandable);
       }
       return `<tr>${extraHead}<td>${escapeHtml(k)}</td>
         <td class="num mono">${fmtMoney(g.cash)}</td><td class="num mono">${g.cashCount}</td>
@@ -2911,8 +3211,8 @@ function renderAgent(){
   const partnerGroups = groupBy('deliveryPartner', DELIVERY_PARTNER_OPTIONS);
   const salesGroups = groupBy('salesPerson', SALES_PERSON_OPTIONS);
   agentExport = { selDate, dayBills, partnerGroups, salesGroups };
-  $('#agentPartnerWrap').innerHTML = renderGroupTable(partnerGroups, 'Delivery Partner', true);
-  $('#agentSalesWrap').innerHTML = renderGroupTable(salesGroups, 'Sales Person');
+  $('#agentPartnerWrap').innerHTML = renderGroupTable(partnerGroups, 'Delivery Partner', 'partner');
+  $('#agentSalesWrap').innerHTML = renderGroupTable(salesGroups, 'Sales Person', 'sales');
 }
 
 /* ============================================================
@@ -3133,6 +3433,7 @@ async function enterApp(session){
 
 function applyRoleUI(){
   if(!isStaff()) return;
+  document.body.classList.add('is-staff');
   // Delivery partners and sales persons get two tabs: Delivery Details and Signed Bills
   const allowed = ['delivery', 'signed'];
   $$('#tabNav button').forEach(b => {
@@ -3142,16 +3443,18 @@ function applyRoleUI(){
   });
   $$('.tabview').forEach(v => v.classList.toggle('active', v.id === 'tab-delivery'));
   $('#backupBtn').style.display = 'none';
+  const tl = { delivery:'My deliveries', signed:'My collections' };
+  $$('#tabNav button').forEach(b => { if(tl[b.dataset.tab]) b.textContent = tl[b.dataset.tab]; });
   const sl = $('#signedLoader'); if(sl) sl.style.display = 'none';
   const sa = $('#f-assigned-wrap'); if(sa) sa.style.display = 'none';   // only the office loads signed bills
   const title = $('#tab-delivery .section-title');
   if(title) title.textContent = 'My deliveries' + (partnerName ? ' — ' + partnerName : '');
   const hint = $('#tab-delivery .helptext');
-  if(hint) hint.textContent = 'These are the bills assigned to you for delivery. Update the delivery date, status, amount collected and comments as you deliver.';
+  if(hint) hint.textContent = 'Tap the result for each bill, check the amount, then press Save.';
   const sTitle = $('#tab-signed .section-title');
   if(sTitle) sTitle.textContent = 'My collections' + (partnerName ? ' — ' + partnerName : '');
   const sHint = $('#tab-signed .helptext');
-  if(sHint) sHint.textContent = 'Tap “Log visit / details” on a bill to record what happened. Retailer, bill date, beat and next visit date are saved with “Save details”.';
+  if(sHint) sHint.textContent = 'Tap “Log visit / details” on a bill, tap what happened, then Save visit.';
 }
 
 async function checkAuthAndBoot(){
@@ -3184,6 +3487,10 @@ async function checkAuthAndBoot(){
    as an address on this private domain -- must match LOGIN_DOMAIN in the Edge Function. */
 const PARTNER_LOGIN_DOMAIN = 'delivery.invalid';
 
+$('#pwToggle').addEventListener('click', () => {
+  const p = $('#loginPassword'), show = p.type === 'password';
+  p.type = show ? 'text' : 'password'; $('#pwToggle').textContent = show ? 'Hide' : 'Show';
+});
 $('#loginForm').addEventListener('submit', async (e) => {
   e.preventDefault();
   let email = $('#loginEmail').value.trim();

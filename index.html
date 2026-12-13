@@ -449,6 +449,39 @@
   .sgn-facts{display:flex; flex-wrap:wrap; gap:6px 22px; font-size:13px; color:var(--ink-soft); margin-bottom:12px; align-items:center;}
   .sgn-facts input{margin-left:6px;}
 .sgn-key{background:var(--teal-tint); color:var(--teal-dark); padding:4px 10px; border-radius:999px;}
+  /* ===== pick list ===== */
+  .pk-admin .pk-upl{display:flex; flex-wrap:wrap; gap:14px; align-items:flex-end;}
+  .pk-admin label{font-size:12px; color:var(--ink-soft); display:block;}
+  .pk-admin select{min-height:40px;}
+  .pk-who{margin-top:14px; padding-top:12px; border-top:1px solid var(--line);}
+  .pk-grid{display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); gap:16px; align-items:start;}
+  .pk-card{background:#fff; border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:14px 16px;}
+  .pk-tools{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;}
+  .pk-tools input[type=search]{flex:1 1 180px; min-height:44px; font-size:16px;}
+  .pk-tools button{min-height:44px;}
+  .pk-row{display:flex; gap:12px; align-items:flex-start; padding:10px 6px; border-top:1px solid var(--line); cursor:pointer;}
+  .pk-row:first-of-type{border-top:0;}
+  .pk-row input{width:24px; height:24px; margin-top:2px; flex:0 0 auto;}
+  .pk-row.on{background:var(--teal-tint);}
+  .pk-row b{font-family:'IBM Plex Mono',monospace; font-size:14px;}
+  .pk-row .sub{font-size:12.5px; color:var(--ink-soft);}
+  .pk-row .nolines{color:var(--brick);}
+  .pk-co{font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-soft); padding:10px 6px 2px; font-weight:600;}
+  .pk-sum table{width:100%;} .pk-sum td.num, .pk-sum th.num{text-align:right;}
+  .pk-sum .big{font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:16px;}
+  .pk-detail{margin-top:12px;} .pk-detail summary{cursor:pointer; font-weight:600; color:var(--teal); min-height:40px; display:flex; align-items:center;}
+  .pk-detail h4{margin:12px 0 4px; font-size:13px;}
+  .pk-bar{display:none;}
+  @media (max-width:900px){
+    .pk-grid{grid-template-columns:1fr;}
+    body.is-staff .pk-bar.show{display:flex; position:fixed; left:0; right:0; bottom:0; z-index:60; gap:10px; align-items:center; justify-content:space-between; padding:10px 14px calc(10px + env(safe-area-inset-bottom)); background:#fff; border-top:1px solid var(--line); box-shadow:0 -4px 16px rgba(24,34,48,.12); font-weight:600;}
+    body.is-staff #tab-picklist.active ~ * {}
+  }
+  @media print{
+    body.pk-printing header.app, body.pk-printing #pkList, body.pk-printing #pkAdmin, body.pk-printing .pk-noprint, body.pk-printing .pk-bar, body.pk-printing .toast, body.pk-printing .flex-between, body.pk-printing .helptext{display:none !important;}
+    body.pk-printing .pk-grid{display:block;}
+    body.pk-printing main{padding:0;}
+  }
 </style>
 </head>
 <body>
@@ -509,9 +542,10 @@
     <button data-tab="agent"><span class="n">04</span>Daily Agent Report</button>
     <button data-tab="settlement"><span class="n">05</span>Settlement Summary</button>
     <button data-tab="cash"><span class="n">06</span>Cash Collection by Date</button>
+    <button data-tab="picklist"><span class="n">07</span>Pick List</button>
     
     <!-- Updated Admin Link -->
-    <button onclick="window.location.href='admin.html';"><span class="n">07</span>Admin Dashboard</button>
+    <button onclick="window.location.href='admin.html';"><span class="n">08</span>Admin Dashboard</button>
   </nav>
 </header>
 
@@ -754,6 +788,31 @@ Bajaj&#9;2042&#9;Sunil Garg&#9;5887"></textarea>
     <h2 class="section-title">By Sales Person</h2>
     <div class="table-wrap" id="agentSalesWrap"></div>
   </section>
+
+  <!-- ============ TAB: PICK LIST (product lines per bill) ============ -->
+  <section class="tabview" id="tab-picklist">
+    <div class="flex-between">
+      <h2 class="section-title" id="pkTitle" style="margin:0;">Pick list</h2>
+      <div style="display:flex; align-items:center; gap:12px;">
+        <span class="footnote" id="pkCount"></span>
+        <button class="btn ghost" id="pkRefresh" type="button">Refresh</button>
+      </div>
+    </div>
+    <p class="helptext" id="pkHelp">Tick the bills you are taking stock out for. The total of each product is added up below.</p>
+    <div class="panel pk-admin" id="pkAdmin" style="display:none;">
+      <h3 style="margin:0 0 8px;">Upload product lines</h3>
+      <div class="pk-upl">
+        <input type="file" id="pkFile" accept=".xlsx,.xls,.csv">
+        <label>Company <span class="footnote">(only needed if the file has no Company column)</span>
+          <select id="pkCompany"></select></label>
+      </div>
+      <div id="pkPreview"></div>
+      <div class="footnote" style="margin-top:8px;">Uploading the same bill again replaces its lines. A bill's lines are deleted automatically when you verify it in Daily Agent Report, and anything older than 30 days is removed on each upload.</div>
+      <div class="pk-who"><label>Show the pick list of <select id="pkPartnerSel"></select></label></div>
+    </div>
+    <div id="pkBody"></div>
+  </section>
+  <div class="pk-bar" id="pkBar"><span id="pkBarText"></span><button class="btn primary" type="button" id="pkBarBtn">See totals</button></div>
 
   <!-- ============ TAB 5: SETTLEMENT SUMMARY ============ -->
   <section class="tabview" id="tab-settlement">
@@ -2990,6 +3049,7 @@ async function setVerified(ids, value){
     if(error){ console.error(error); toast('Could not update verification — ' + error.message); setSaveStatus('idle', 'Failed'); return; }
   }
   bills.forEach(b => { if(ids.includes(b.id)) b.verified = value; });
+  if(value) billItems = billItems.filter(i => !ids.includes(i.billId));   // the database deletes them too; keep the screen in step
   setSaveStatus('idle', 'Saved');
   toast(value ? `${ids.length} bill${ids.length===1?'':'s'} verified and locked.` : 'Verification removed — the partner can edit again.');
   renderAgent();
@@ -3435,17 +3495,231 @@ function emptyState(big, small){
   return `<div class="empty-state"><div class="mark2"></div><div class="big">${big}</div><div>${small}</div></div>`;
 }
 
+/* ============================================================
+   PICK LIST: product lines per bill (table bill_items).
+   Admin uploads the daily file; the delivery partner ticks the bills he is taking stock out for and sees the totals.
+   Lines are deleted by the database when the bill is verified (see product_lines.sql).
+   ============================================================ */
+let billItems = [];     // { id, billId, product, qty, unit, price, amount }
+const pk = { loaded:false, loading:false, err:'', loadedAt:0, sel:new Set(), q:'', partner:'', pending:null, wired:false };
+const pkWho = () => isStaff() ? partnerName : pk.partner;
+const pkKey = () => 'pk_sel_' + normKey(pkWho());
+function pkReadSel(){ try{ pk.sel = new Set(JSON.parse(localStorage.getItem(pkKey()) || '[]')); }catch(e){ pk.sel = new Set(); } }
+function pkSaveSel(){ try{ localStorage.setItem(pkKey(), JSON.stringify([...pk.sel])); }catch(e){} }
+const pkFmtQty = n => (Math.round(toNum(n) * 100) / 100).toLocaleString('en-IN');
+
+async function loadItems(){
+  if(!sb) return;
+  const out = [];
+  for(let from = 0; ; from += 1000){
+    const { data, error } = await sb.from('bill_items').select('id,bill_id,product,qty,unit,price,amount').order('id').range(from, from + 999);
+    if(error){ pk.err = error.message || 'error'; pk.loaded = true; return; }
+    out.push(...data);
+    if(data.length < 1000) break;
+  }
+  pk.err = '';
+  billItems = out.map(r => ({ id:r.id, billId:r.bill_id, product:String(r.product||'').trim(), qty:toNum(r.qty), unit:String(r.unit||'').trim(), price:toNum(r.price), amount:toNum(r.amount) }));
+  pk.loaded = true; pk.loadedAt = Date.now();
+}
+
+function pkWire(){
+  if(pk.wired) return; pk.wired = true;
+  $('#pkRefresh').addEventListener('click', async () => { pk.loaded = false; await loadItems(); renderPicklist(); toast('Refreshed.'); });
+  $('#pkFile').addEventListener('change', e => { if(e.target.files[0]) pkReadFile(e.target.files[0]); });
+  $('#pkPartnerSel').addEventListener('change', e => { pk.partner = e.target.value; renderPicklist(); });
+  $('#pkBarBtn').addEventListener('click', () => { const s = $('#pkSummary'); if(s) s.scrollIntoView({ behavior:'smooth', block:'start' }); });
+  window.addEventListener('afterprint', () => document.body.classList.remove('pk-printing'));
+}
+
+function renderPicklist(){
+  pkWire();
+  const staff = isStaff();
+  $('#pkAdmin').style.display = staff ? 'none' : 'block';
+  $('#pkTitle').textContent = 'Pick list' + (staff && partnerName ? ' — ' + partnerName : '');
+  if(!staff){
+    const cs = [...new Set(bills.map(b => b.company).filter(Boolean))].sort();
+    const cur = $('#pkCompany').value;
+    $('#pkCompany').innerHTML = '<option value="">From the file’s Company column</option>' + cs.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+    $('#pkCompany').value = cs.includes(cur) ? cur : '';
+    if(!pk.partner) pk.partner = DELIVERY_PARTNER_OPTIONS[0];
+    $('#pkPartnerSel').innerHTML = DELIVERY_PARTNER_OPTIONS.map(n => `<option ${n === pk.partner ? 'selected' : ''}>${escapeHtml(n)}</option>`).join('');
+  }
+  const body = $('#pkBody');
+  if(!pk.loaded){
+    body.innerHTML = emptyState('Loading…', 'Fetching product lines.');
+    if(!pk.loading){ pk.loading = true; loadItems().then(() => { pk.loading = false; renderPicklist(); }); }
+    return;
+  }
+  if(Date.now() - pk.loadedAt > 60000 && !pk.loading){ pk.loading = true; loadItems().then(() => { pk.loading = false; if($('#tab-picklist').classList.contains('active')) renderPicklist(); }); }
+  if(pk.err){
+    body.innerHTML = emptyState('Pick list is not set up yet', /relation|does not exist|schema cache/i.test(pk.err) ? 'The office needs to run product_lines.sql in Supabase once.' : 'Could not load: ' + pk.err);
+    $('#pkBar').classList.remove('show'); return;
+  }
+  pkReadSel();
+  const who = pkWho();
+  const mine = bills.filter(b => sameName(b.deliveryPartner, who) && !b.verified).sort(cmpCompanyVoucher);
+  const byBill = new Map(); billItems.forEach(i => { if(!byBill.has(i.billId)) byBill.set(i.billId, []); byBill.get(i.billId).push(i); });
+  pk.sel = new Set([...pk.sel].filter(id => mine.some(b => b.id === id)));
+  $('#pkCount').textContent = `${mine.length} bills · ${mine.filter(b => byBill.has(b.id)).length} with product lines`;
+  if(!mine.length){ body.innerHTML = emptyState('No bills to pick', staff ? 'Bills assigned to you for delivery will show here until the office verifies them.' : 'No unverified bills for this partner.'); $('#pkBar').classList.remove('show'); return; }
+
+  body.innerHTML = `<div class="pk-grid">
+    <div class="pk-card" id="pkList">
+      <div class="pk-tools">
+        <input type="search" id="pkSearch" placeholder="Search bill, company or retailer" value="${escapeHtml(pk.q)}" autocomplete="off">
+        <button class="btn ghost" type="button" id="pkAll">Tick all shown</button>
+        <button class="btn ghost" type="button" id="pkNone">Clear</button>
+      </div>
+      <div id="pkRows"></div>
+    </div>
+    <div class="pk-card pk-sum" id="pkSummary"></div>
+  </div>`;
+
+  const rowsEl = $('#pkRows');
+  const drawRows = () => {
+    const q = normKey(pk.q);
+    const shown = mine.filter(b => !q || normKey(`${b.billNo} ${b.company} ${b.retailer}`).includes(q));
+    let lastCo = null;
+    rowsEl.innerHTML = shown.map(b => {
+      const items = byBill.get(b.id) || [], qty = items.reduce((t, i) => t + i.qty, 0);
+      const head = b.company !== lastCo ? `<div class="pk-co">${escapeHtml(b.company || '—')}</div>` : ''; lastCo = b.company;
+      return `${head}<label class="pk-row ${pk.sel.has(b.id) ? 'on' : ''}"><input type="checkbox" data-pk="${b.id}" ${pk.sel.has(b.id) ? 'checked' : ''}>
+        <span><b>${escapeHtml(b.billNo)}</b> · ${escapeHtml(b.retailer || '—')}<br>
+        <span class="sub ${items.length ? '' : 'nolines'}">${items.length ? `${items.length} product line${items.length === 1 ? '' : 's'} · ${pkFmtQty(qty)} pcs` : 'No product lines uploaded for this bill'}</span></span></label>`;
+    }).join('') || '<div class="footnote" style="padding:10px;">No bills match.</div>';
+    rowsEl.dataset.shown = JSON.stringify(shown.map(b => b.id));
+  };
+  drawRows();
+  rowsEl.addEventListener('change', e => {
+    const cb = e.target.closest('[data-pk]'); if(!cb) return;
+    cb.checked ? pk.sel.add(cb.dataset.pk) : pk.sel.delete(cb.dataset.pk);
+    cb.closest('.pk-row').classList.toggle('on', cb.checked);
+    pkSaveSel(); drawSummary();
+  });
+  $('#pkSearch').addEventListener('input', e => { pk.q = e.target.value; drawRows(); });
+  $('#pkAll').addEventListener('click', () => { JSON.parse(rowsEl.dataset.shown || '[]').forEach(id => pk.sel.add(id)); pkSaveSel(); drawRows(); drawSummary(); });
+  $('#pkNone').addEventListener('click', () => { pk.sel.clear(); pkSaveSel(); drawRows(); drawSummary(); });
+
+  function drawSummary(){
+    const picked = mine.filter(b => pk.sel.has(b.id));
+    const sum = $('#pkSummary'), bar = $('#pkBar');
+    if(!picked.length){
+      sum.innerHTML = `<h3 style="margin:0 0 6px;">Totals</h3><div class="footnote">Tick the bills you are taking stock out for. The total of each product shows here.</div>`;
+      bar.classList.remove('show'); return;
+    }
+    const groups = new Map();
+    picked.forEach(b => (byBill.get(b.id) || []).forEach(i => {
+      const k = normKey(i.product) + '|' + normKey(i.unit);
+      if(!groups.has(k)) groups.set(k, { product:i.product, unit:i.unit, qty:0, bills:new Set() });
+      const g = groups.get(k); g.qty += i.qty; g.bills.add(b.id);
+    }));
+    const rows = [...groups.values()].sort((a, b) => a.product.localeCompare(b.product, undefined, { numeric:true, sensitivity:'base' }));
+    const total = rows.reduce((t, g) => t + g.qty, 0);
+    const noLines = picked.filter(b => !(byBill.get(b.id) || []).length);
+    sum.innerHTML = `<div class="flex-between" style="margin-bottom:8px;"><h3 style="margin:0;">Totals to pick · ${picked.length} bill${picked.length === 1 ? '' : 's'}</h3>
+        <button class="btn ghost sm pk-noprint" type="button" id="pkPrint">Print</button></div>
+      ${noLines.length ? `<div class="footnote" style="color:var(--brick); margin-bottom:8px;">No product lines yet for: ${noLines.map(b => escapeHtml(b.billNo)).join(', ')}</div>` : ''}
+      ${rows.length ? `<table><thead><tr><th>Product</th><th class="num">Qty</th><th class="num">Bills</th></tr></thead><tbody>
+        ${rows.map(g => `<tr><td>${escapeHtml(g.product)}</td><td class="num big">${pkFmtQty(g.qty)} <span class="footnote">${escapeHtml(g.unit)}</span></td><td class="num">${g.bills.size}</td></tr>`).join('')}
+        <tr style="font-weight:700; background:#f1efe7;"><td>TOTAL</td><td class="num big">${pkFmtQty(total)}</td><td></td></tr></tbody></table>` : '<div class="footnote">None of the ticked bills has product lines.</div>'}
+      <details class="pk-detail"><summary>Bill-wise detail</summary>
+        ${picked.map(b => `<h4>${escapeHtml(b.company)} · ${escapeHtml(b.billNo)} · ${escapeHtml(b.retailer || '')}</h4>
+          ${(byBill.get(b.id) || []).map(i => `<div class="sub">${escapeHtml(i.product)} — <b>${pkFmtQty(i.qty)}</b> ${escapeHtml(i.unit)}</div>`).join('') || '<div class="sub footnote">no lines</div>'}`).join('')}
+      </details>`;
+    const pb = $('#pkPrint'); if(pb) pb.addEventListener('click', () => { document.body.classList.add('pk-printing'); window.print(); setTimeout(() => document.body.classList.remove('pk-printing'), 1500); });
+    $('#pkBarText').textContent = `${picked.length} bill${picked.length === 1 ? '' : 's'} · ${rows.length} product${rows.length === 1 ? '' : 's'}`;
+    bar.classList.add('show');
+  }
+  drawSummary();
+}
+
+/* ---- admin: read the daily file, match lines to bills, preview, save ---- */
+function pkReadFile(file){
+  if(!/\.(xlsx|xls|csv)$/i.test(file.name)){ toast('Please choose a .xlsx, .xls or .csv file.'); return; }
+  const reader = new FileReader();
+  reader.onload = e => {
+    try{
+      const wb = XLSX.read(new Uint8Array(e.target.result), { type:'array', cellDates:true });
+      const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header:1, defval:'', blankrows:false });
+      pkParse(rows, file.name);
+    }catch(err){ console.error(err); toast('Could not read that file.'); }
+  };
+  reader.readAsArrayBuffer(file);
+}
+function pkParse(rows, fileName){
+  const lowRow = r => r.map(c => String(c).trim().toLowerCase());
+  let h = -1;
+  for(let i = 0; i < Math.min(rows.length, 25); i++){ const l = lowRow(rows[i]); if(l.some(c => /^item/.test(c)) && l.some(c => /^qty|^quantity/.test(c))){ h = i; break; } }
+  const prev = $('#pkPreview');
+  if(h < 0){ prev.innerHTML = '<div class="footnote" style="color:var(--brick);">Could not find the header row. It needs “Item Details” and “Qty.” columns.</div>'; return; }
+  const l = lowRow(rows[h]), find = re => l.findIndex(c => re.test(c));
+  const col = { company:find(/company|brand|principal/), date:find(/^date/), bill:find(/vch|bill|voucher|invoice/), item:find(/^item/), qty:find(/^qty|^quantity/), unit:find(/^unit/), price:find(/^price|^rate/), amount:find(/^amount/) };
+  if(col.company < 0 && col.date > 0) col.company = 0;        // company is the first column when the header does not name it
+  if(col.bill < 0 || col.date < 0){ prev.innerHTML = '<div class="footnote" style="color:var(--brick);">Could not find the Date and Vch/Bill No columns.</div>'; return; }
+  const fixedCompany = $('#pkCompany').value;
+  if(col.company < 0 && !fixedCompany){ prev.innerHTML = '<div class="footnote" style="color:var(--brick);">This file has no Company column. Pick the company in the box above, then choose the file again.</div>'; return; }
+
+  const exact = new Map(), loose = new Map();
+  bills.forEach(b => {
+    exact.set(importKey(b), b);
+    const k = normKey(b.company) + '|' + normKey(b.billNo);
+    if(!loose.has(k)) loose.set(k, []); loose.get(k).push(b);
+  });
+  const lines = [], unmatched = new Map(), locked = new Map();
+  rows.slice(h + 1).forEach(r => {
+    const item = String(r[col.item] ?? '').trim(), billNo = String(r[col.bill] ?? '').trim();
+    if(!item || !billNo || /^total$/i.test(item)) return;
+    const company = String(col.company >= 0 ? r[col.company] : fixedCompany).trim() || fixedCompany;
+    const date = parseDateLoose(r[col.date]);
+    let b = exact.get(importKey({ company, billNo, date }));
+    if(!b){ const c = loose.get(normKey(company) + '|' + normKey(billNo)); if(c && c.length === 1) b = c[0]; }
+    const label = `${company} · ${billNo}`;
+    if(!b){ unmatched.set(label, (unmatched.get(label) || 0) + 1); return; }
+    if(b.verified){ locked.set(label, (locked.get(label) || 0) + 1); return; }
+    lines.push({ billId:b.id, product:item, qty:toNum(r[col.qty]), unit:col.unit >= 0 ? String(r[col.unit] ?? '').trim() : '', price:col.price >= 0 ? toNum(r[col.price]) : null, amount:col.amount >= 0 ? toNum(r[col.amount]) : null });
+  });
+  pk.pending = { lines, fileName };
+  const nb = new Set(lines.map(x => x.billId)).size;
+  const list = m => [...m.entries()].map(([k, n]) => `${escapeHtml(k)} (${n})`).join(', ');
+  prev.innerHTML = `<div style="margin-top:10px;"><b>${lines.length}</b> product lines for <b>${nb}</b> bills are ready from “${escapeHtml(fileName)}”.
+    ${unmatched.size ? `<div class="footnote" style="color:var(--brick); margin-top:6px;">Not found in the ledger, skipped (${unmatched.size} bills): ${list(unmatched)}. Import the sales register first, or check the company spelling.</div>` : ''}
+    ${locked.size ? `<div class="footnote" style="margin-top:6px;">Already verified, skipped: ${list(locked)}.</div>` : ''}
+    ${lines.length ? `<div style="margin-top:10px;"><button class="btn primary" type="button" id="pkSave">Save ${lines.length} lines</button> <button class="btn ghost" type="button" id="pkDiscard">Cancel</button></div>` : ''}</div>`;
+  const s = $('#pkSave'); if(s) s.addEventListener('click', pkCommit);
+  const d = $('#pkDiscard'); if(d) d.addEventListener('click', () => { pk.pending = null; $('#pkPreview').innerHTML = ''; $('#pkFile').value = ''; });
+}
+async function pkCommit(){
+  const p = pk.pending; if(!p || !p.lines.length || !sb) return;
+  const btn = $('#pkSave'); btn.disabled = true; btn.textContent = 'Saving…';
+  const ids = [...new Set(p.lines.map(x => x.billId))];
+  const chunk = (a, n) => { const o = []; for(let i = 0; i < a.length; i += n) o.push(a.slice(i, i + n)); return o; };
+  for(const c of chunk(ids, 100)){                                  // re-uploading a bill replaces its old lines
+    const { error } = await sb.from('bill_items').delete().in('bill_id', c);
+    if(error){ toast(/relation|does not exist|schema cache/i.test(error.message) ? 'Run product_lines.sql in Supabase first.' : 'Could not save — ' + error.message); btn.disabled = false; btn.textContent = 'Try again'; return; }
+  }
+  for(const c of chunk(p.lines, 500)){
+    const { error } = await sb.from('bill_items').insert(c.map(x => ({ bill_id:x.billId, product:x.product, qty:x.qty, unit:x.unit || null, price:x.price, amount:x.amount })));
+    if(error){ toast('Could not save — ' + error.message); btn.disabled = false; btn.textContent = 'Try again'; return; }
+  }
+  await sb.from('bill_items').delete().lt('created_at', new Date(Date.now() - 30 * 864e5).toISOString());   // housekeeping: nothing older than 30 days
+  pk.pending = null; $('#pkPreview').innerHTML = ''; $('#pkFile').value = '';
+  pk.loaded = false; await loadItems(); renderPicklist();
+  toast(`Saved ${p.lines.length} product lines for ${ids.length} bills.`);
+}
+
 function renderCurrentTab(){
   const active = $('#tabNav button.active')?.dataset.tab;
   renderTab(active);
 }
 function renderTab(name){
+  if(name !== 'picklist'){ const pb = $('#pkBar'); if(pb) pb.classList.remove('show'); }
   if(name==='import') renderImportSummary();
   else if(name==='delivery') renderDelivery();
   else if(name==='signed') renderSigned();
   else if(name==='agent') renderAgent();
   else if(name==='settlement') renderSettlement();
   else if(name==='cash') renderCash();
+  else if(name==='picklist') renderPicklist();
 }
 function renderAll(){
   renderImportSummary();
@@ -3489,7 +3763,7 @@ function applyRoleUI(){
   if(!isStaff()) return;
   document.body.classList.add('is-staff');
   // Delivery partners and sales persons get two tabs: Delivery Details and Signed Bills
-  const allowed = ['delivery', 'signed'];
+  const allowed = userRole === 'delivery' ? ['delivery', 'signed', 'picklist'] : ['delivery', 'signed'];   // only delivery partners pick stock
   $$('#tabNav button').forEach(b => {
     const ok = allowed.includes(b.dataset.tab);
     b.style.display = ok ? '' : 'none';
@@ -3497,7 +3771,7 @@ function applyRoleUI(){
   });
   $$('.tabview').forEach(v => v.classList.toggle('active', v.id === 'tab-delivery'));
   $('#backupBtn').style.display = 'none';
-  const tl = { delivery:'My deliveries', signed:'My collections' };
+  const tl = { delivery:'My deliveries', signed:'My collections', picklist:'Pick list' };
   $$('#tabNav button').forEach(b => { if(tl[b.dataset.tab]) b.textContent = tl[b.dataset.tab]; });
   const sl = $('#signedLoader'); if(sl) sl.style.display = 'none';
   const sa = $('#f-assigned-wrap'); if(sa) sa.style.display = 'none';   // only the office loads signed bills

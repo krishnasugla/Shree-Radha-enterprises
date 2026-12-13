@@ -798,7 +798,9 @@ let bills = [];
 let userRole = null, partnerName = '', enteredFor = null;   // set after login from the user_roles table
 const isStaff = () => userRole === 'delivery' || userRole === 'sales';   // delivery partners and sales persons
 const sameName = (a, b) => (a||'').trim().toLowerCase() === (b||'').trim().toLowerCase();   // capitals/spaces ignored, like the database
-const hasMyVisit = b => (b.visits||[]).some(v => sameName(v.assignedTo, partnerName));
+const localDay = ts => { const d = ts ? new Date(ts) : null; return d && !isNaN(d) ? new Date(d.getTime() - d.getTimezoneOffset()*60000).toISOString().slice(0,10) : ''; };
+// my open entry, or an entry the office verified today (visible for the rest of that day, gone after)
+const hasMyVisit = b => (b.visits||[]).some(v => sameName(v.assignedTo, partnerName) && (!v.verified || localDay(v.verifiedAt) === todayLocalISO()));
 let hasAssignCol = false;   // true once the database has bills.assigned_to
 /* A bill is MINE when the office picked my name in "Assigned To", or a collection visit on it is assigned to me.
    The Sales Person column is only history and never gives access. */
@@ -911,7 +913,7 @@ function visitToRow(v, billId){
   };
 }
 function rowToVisit(r){
-  return { id: r.id, date: r.date||'', assignedTo: r.assigned_to||'', status: r.status||'', amount: r.amount==null?0:Number(r.amount), notes: r.notes||'', verified: !!r.verified };
+  return { id: r.id, date: r.date||'', assignedTo: r.assigned_to||'', status: r.status||'', amount: r.amount==null?0:Number(r.amount), notes: r.notes||'', verified: !!r.verified, verifiedAt: r.verified_at || '' };
 }
 
 /* Admin: keep the dropdowns in sync with real staff accounts. Anyone with a login can be a
@@ -2051,6 +2053,7 @@ function dlxApply(list){
 /* Voucher number sort: use the LAST run of digits ("NV-26-27-3584" -> 3584, "2907" -> 2907), highest first.
    Vouchers with no digits go to the bottom. */
 function voucherKey(no){ const m = /(\d+)\D*$/.exec(String(no||'')); return m ? m[1].replace(/^0+(?=\d)/, '') : null; }
+const cmpCompanyVoucher = (a, b) => String(a.company||'').localeCompare(String(b.company||''), undefined, {sensitivity:'base'}) || cmpVoucherDesc(a, b);
 function cmpVoucherDesc(a, b){
   const ka = voucherKey(a.billNo), kb = voucherKey(b.billNo);
   if(ka === null && kb !== null) return 1;
@@ -2330,7 +2333,7 @@ function renderDeliveryPartnerView(){
   const chipFn = chips.find(c => c[0] === dx.chip)[2], q = normKey(dx.q);
   const mine = dlxApply(base).filter(b => (!dpFilterDate || b.deliveryDate === dpFilterDate) && chipFn(b)
       && (!q || normKey(`${b.billNo} ${b.retailer}`).includes(q)))
-    .sort(cmpVoucherDesc);   // highest voucher number first
+    .sort(cmpCompanyVoucher);   // by company, highest voucher number first
   deliveryExportRows = mine;
   $('#deliveryCount').textContent = `${mine.length} of ${base.length} bills`;
   const wrap = $('#deliveryTableWrap');
@@ -2660,7 +2663,7 @@ function renderSignedStaff(signed){
   const chipFn = chips.find(c => c[0] === sx.chip)[2], q = normKey(sx.q);
   const filtered = signed.filter(b => chipFn(b) && (!q || normKey(`${b.billNo} ${b.retailer} ${b.company}`).includes(q)));
   const sorters = {
-    bill:    cmpVoucherDesc,
+    bill:    cmpCompanyVoucher,
     balance: (a, b) => info.get(b.id).bal - info.get(a.id).bal,
     next:    (a, b) => (a.nextVisitPlanned || '9999').localeCompare(b.nextVisitPlanned || '9999') || cmpVoucherDesc(a, b),
   };
@@ -2685,6 +2688,8 @@ function renderSignedStaff(signed){
   const card = b => {
     const { bal, visits, last } = info.get(b.id);
     const open = expandedSignedIds.has(b.id);
+    const myEntry = [...visits].reverse().find(v => sameName(v.assignedTo, partnerName) && !v.verified) || null;   // the one open entry I may edit
+    const canEnter = !!myEntry || sameName(b.assignedTo, partnerName);
     const snap = b._snap || {};
     const lockRet  = b.verified || String(snap.retailer||'').trim();
     const lockDate = b.verified || String(snap.date||'').trim();
@@ -2699,9 +2704,8 @@ function renderSignedStaff(signed){
         ${v.verified ? `<div class="sx-locked">🔒 Verified by the office — locked</div>` : (mine ? `<button type="button" data-sx-edit="${v.id}">Edit</button>` : '')}</li>`;
     }).join('')}</ul>` : `<div class="sx-locked">No visits logged yet.</div>`;
 
-    const panel = !open ? '' : `<div class="sx-panel">
-      <section>
-        <h4>Log a visit</h4>
+    const entrySection = canEnter ? `      <section>
+        <h4>${myEntry ? 'Your entry — edit it until the office verifies' : 'Log your collection'}</h4>
         <div class="sx-form" data-sx-form>
           <div><label>Date</label><input type="date" class="sx-v-date" value="${today}"></div>
           <div class="full"><label>What happened?</label><input type="hidden" class="sx-v-status" value="">
@@ -2714,10 +2718,13 @@ function renderSignedStaff(signed){
             <div class="sx-quick">${[['Tomorrow',1],['In 3 days',3],['Next week',7]].map(([l,n]) => `<button type="button" data-sx-next="${n}">${l}</button>`).join('')}<button type="button" data-sx-next="0">Clear</button></div></div>
         </div>
         <div class="sx-actions">
-          <button type="button" class="btn primary" data-sx-savevisit="${b.id}">Save visit</button>
+          <button type="button" class="btn primary" data-sx-savevisit="${b.id}">${myEntry ? 'Update entry' : 'Save entry'}</button>
           <button type="button" class="btn ghost" data-sx-canceledit hidden>Cancel edit</button>
         </div>
       </section>
+` : `<section><h4>Your entry</h4><div class="sx-locked">This bill is not assigned to you right now. After the office verifies a collection it is closed. To enter anything new, the office has to assign the bill to you again.</div></section>`;
+    const panel = !open ? '' : `<div class="sx-panel">
+      ${entrySection}
       <section>
         <h4>Bill details</h4>
         <div class="sx-form">
@@ -2775,6 +2782,7 @@ function renderSignedStaff(signed){
       await saveAllChanges();
     });
 
+    if(!$('[data-sx-form]', el)) return;     // not assigned to me: nothing to enter
     // visit form: add, or edit one of my own visits
     const form = $('[data-sx-form]', el), saveBtn = $('[data-sx-savevisit]', el), cancelBtn = $('[data-sx-canceledit]', el);
     const vDate = $('.sx-v-date', form), vStatus = $('.sx-v-status', form), vAmount = $('.sx-v-amount', form), vNotes = $('.sx-v-notes', form);
@@ -2797,6 +2805,11 @@ function renderSignedStaff(signed){
       if(/^collected/i.test(vStatus.value) && !vAmount.value && info.get(bill.id).bal > 0) vAmount.value = info.get(bill.id).bal;
     });
     cancelBtn.addEventListener('click', resetForm);
+    const myEntryNow = [...(bill.visits||[])].filter(x => sameName(x.assignedTo, partnerName) && !x.verified).sort((x, y) => (x.date||'').localeCompare(y.date||'')).pop();
+    if(myEntryNow){      // one entry per assignment: open it ready to edit, never a blank "new" form
+      editingId = myEntryNow.id; vDate.value = myEntryNow.date || today; vStatus.value = myEntryNow.status || '';
+      vAmount.value = myEntryNow.amount || ''; vNotes.value = myEntryNow.notes || ''; saveBtn.textContent = 'Update entry'; markRes();
+    }
     $$('[data-sx-edit]', el).forEach(btn => btn.addEventListener('click', () => {
       const v = (bill.visits||[]).find(x => x.id === btn.dataset.sxEdit); if(!v) return;
       editingId = v.id; vDate.value = v.date || today; vStatus.value = v.status || ''; vAmount.value = v.amount || ''; vNotes.value = v.notes || '';
@@ -2809,16 +2822,17 @@ function renderSignedStaff(signed){
       if(/^collected/i.test(status) && !(amount > 0)){ toast('Enter the amount collected.'); return; }
       const owed = info.get(bill.id).bal + (editingId ? toNum(((bill.visits||[]).find(x => x.id === editingId) || {}).amount) : 0);
       if(amount > owed + 0.5 && !confirm(`That is more than the ${sxMoney0(owed)} still owed on this bill. Save anyway?`)) return;
+      if(!editingId && (bill.visits||[]).some(x => sameName(x.assignedTo, partnerName) && !x.verified)){ toast('You already have an entry on this bill — edit it instead.'); return; }
       if(editingId){
         const v = bill.visits.find(x => x.id === editingId);
         Object.assign(v, { date, status, amount, notes });
         scheduleSaveVisit(v, bill.id);
-        toast('Visit updated.');
+        toast('Entry updated.');
       } else {
         const v = { id: uid(), date, assignedTo: partnerName, status, amount, notes };
         (bill.visits = bill.visits || []).push(v);
         insertVisitRemote(v, bill.id);
-        toast('Visit saved.');
+        toast('Entry saved.');
       }
       expandedSignedIds.delete(bill.id);                 // close the card so the list stays short
       if(dirty.has(bill.id)) saveAllChanges(); else renderSigned();   // a next-visit date set above is saved together with the visit
@@ -2988,7 +3002,7 @@ function visitsOn(name, date){
     if((b.deliveryStatus||'').toLowerCase() !== 'signed') return;
     (b.visits||[]).forEach(v => { if(v.date === date && sameName(v.assignedTo, name)) out.push([b, v]); });
   });
-  return out.sort((x, y) => cmpVoucherDesc(x[0], y[0]));
+  return out.sort((x, y) => cmpCompanyVoucher(x[0], y[0]));
 }
 /* Office check for collections: locks / unlocks individual visits (needs verify_collection_visits.sql run once in Supabase) */
 async function setVisitsVerified(ids, value){
@@ -3027,15 +3041,35 @@ async function setVisitsVerified(ids, value){
       setSaveStatus('idle', 'Failed'); return;
     }
   }
-  ids.forEach(id => { const f = findVisit(id); if(f) f[1].verified = value; });
+  ids.forEach(id => { const f = findVisit(id); if(f) { f[1].verified = value; f[1].verifiedAt = value ? new Date().toISOString() : ''; } });
+  // closing the cycle: once verified, the bill is no longer assigned. The office assigns it again to open a new entry.
+  if(hasAssignCol){
+    const byAssignee = new Map();    // new assignee -> bill ids
+    ids.forEach(id => {
+      const f = findVisit(id); if(!f) return; const [b, v] = f;
+      let a = null;
+      if(value && sameName(b.assignedTo, v.assignedTo)) a = '';
+      if(!value && !String(b.assignedTo||'').trim()) a = v.assignedTo || '';
+      if(a === null) return;
+      if(!byAssignee.has(a)) byAssignee.set(a, new Set());
+      byAssignee.get(a).add(b.id);
+    });
+    for(const [a, set] of byAssignee){
+      const { error } = await sb.from('bills').update({ assigned_to: a || null }).in('id', [...set]);
+      if(error){ console.error(error); toast('Saved, but could not update who the bill is assigned to — ' + error.message); }
+      else set.forEach(bid => { const b = bills.find(x => x.id === bid); if(b) b.assignedTo = a; });
+    }
+  }
   setSaveStatus('idle', 'Saved');
-  toast(value ? `${ids.length} collection${ids.length===1?'':'s'} verified and locked.` : 'Verification removed — they can edit that collection again.');
+  toast(value ? `${ids.length} collection${ids.length===1?'':'s'} verified and locked. Assign the bill again for a new entry.` : 'Verification removed — they can edit that collection again.');
   renderCurrentTab();
 }
 /* a staff save was refused because the office verified the collection in the meantime */
 function visitSaveFailed(error){
   console.error(error);
-  if(/verified/i.test((error && error.message) || '')){ toast('The office has verified this collection — it is locked.'); setSaveStatus('idle', 'Locked'); loadData(); }
+  const msg = (error && error.message) || '';
+  if(/already have an entry|not assigned to you|only log collections/i.test(msg)){ toast(msg); setSaveStatus('idle', 'Not saved'); loadData(); return; }
+  if(/verified/i.test(msg)){ toast('The office has verified this collection — it is locked.'); setSaveStatus('idle', 'Locked'); loadData(); }
   else { toast('Save failed — check your connection.'); setSaveStatus('idle', 'Save failed'); }
 }
 
@@ -3067,6 +3101,14 @@ function renderAgent(){
     };
     $('#agentPartnerWrap').addEventListener('click', agentClick);
     $('#agentSalesWrap').addEventListener('click', agentClick);
+    $('#agentPartnerWrap').addEventListener('change', async (e) => {      // discount: saved the moment you leave the box
+      const inp = e.target.closest('[data-disc]'); if(!inp) return;
+      const b = bills.find(x => x.id === inp.dataset.disc); if(!b || b.verified) return;
+      const val = inp.value === '' ? '' : toNum(inp.value);
+      if(val !== '' && (val < 0 || val > toNum(b.totalAmount))){ toast('Discount must be between 0 and the bill amount.'); inp.value = b.discount; return; }
+      b.discount = val; markDirty(b);
+      await saveAllChanges();
+    });
     dateInput._wired = true;
   }
   if(!dateInput.value){
@@ -3128,7 +3170,7 @@ function renderAgent(){
     const rowsData = bills.filter(b => (b.deliveryStatus||'').toLowerCase() === 'signed')
       .map(b => ({ b, vs: (b.visits||[]).filter(v => v.date === selDate && sameName(v.assignedTo, name)) }))
       .filter(x => sameName(x.b.assignedTo, name) || x.vs.length)
-      .sort((x, y) => ((balanceOutstanding(y.b) > 0) - (balanceOutstanding(x.b) > 0)) || cmpVoucherDesc(x.b, y.b));
+      .sort((x, y) => cmpCompanyVoucher(x.b, y.b));
     if(!rowsData.length) return `<div class="footnote" style="margin-top:10px;">No signed bills are assigned to ${escapeHtml(name)}. Assign them in the Signed Bills tab.</div>`;
     const todo = rowsData.flatMap(x => x.vs).filter(v => !v.verified).length;
     const body = rowsData.map(({ b, vs }) => {
@@ -3157,12 +3199,12 @@ function renderAgent(){
   function renderPartnerDetail(name, pBills, kind){
     const unverified = pBills.filter(b => !b.verified);
     const noDate = bills.filter(b => (b.deliveryPartner||'').trim() === name && !b.deliveryDate).length;
-    const body = [...pBills].sort(cmpVoucherDesc).map(b => `<tr>
+    const body = [...pBills].sort(cmpCompanyVoucher).map(b => `<tr>
         <td>${escapeHtml(b.billNo)}</td><td>${escapeHtml(b.retailer)}</td>
         <td class="num mono">${fmtMoney(b.totalAmount)}</td>
         <td>${b.deliveryStatus ? `<span class="badge ${badgeClass(b.deliveryStatus)}">${escapeHtml(b.deliveryStatus)}</span>` : '<span class="footnote">not updated</span>'}</td>
         <td class="num mono">${b.amountAtDelivery === '' ? '—' : fmtMoney(b.amountAtDelivery)}</td>
-        <td class="num mono">${b.discount === '' ? '—' : fmtMoney(b.discount)}</td>
+        <td class="num"><input type="number" inputmode="decimal" min="0" data-disc="${b.id}" value="${b.discount === '' ? '' : b.discount}" placeholder="0" style="width:90px; text-align:right;" ${b.verified ? 'disabled title="Undo the verification to change the discount"' : ''}></td>
         <td class="num mono">${fmtMoney(balanceOutstanding(b))}</td>
         <td>${escapeHtml(b.comments||'')}</td>
         <td style="white-space:nowrap;">${b.verified
@@ -3175,7 +3217,7 @@ function renderAgent(){
       : `<div class="footnote">No bills for ${escapeHtml(name)} on this date.</div>`;
     return `<tr><td colspan="9" style="background:#faf8f2; padding:12px 16px;">
       <div class="flex-between" style="margin-bottom:8px;">
-        <strong>${escapeHtml(name)} — ${kind === 'sales' ? 'collections for' : 'bills for'} ${escapeHtml(selDate)}</strong> ${kind === 'sales' ? '' : '<span class="footnote">· sorted by voucher no., high to low</span>'}
+        <strong>${escapeHtml(name)} — ${kind === 'sales' ? 'collections for' : 'bills for'} ${escapeHtml(selDate)}</strong> ${kind === 'sales' ? '' : '<span class="footnote">· grouped by company, voucher no. high to low</span>'}
         ${unverified.length ? `<button class="btn primary sm" data-verify-all="${escapeHtml(name)}">Verify all (${unverified.length})</button>` : (pBills.length ? '<span class="badge settled">All verified ✓</span>' : '')}
       </div>
       ${kind === 'sales' ? '' : table}
